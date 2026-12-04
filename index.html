@@ -1,55 +1,37 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tidjan Tools – تيجان تولز | أدوات ذكية، إنجاز أسرع</title>
+    <title>كتالوغ المنتجات | البوابة التجارية</title>
     
-    <!-- الخطوط: Cairo للعربية و Inter للغات اللاتينية -->
+    <!-- استدعاء خط تجوال (Tajawal) من Google Fonts لدعم اللغة العربية بشكل احترافي -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     
-    <!-- أيقونات Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
-    <!-- Tailwind CSS -->
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم المتجاوب -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Cairo', 'Inter', 'sans-serif'],
-                        latin: ['Inter', 'sans-serif'],
+                        sans: ['Tajawal', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
-                        },
-                        accent: {
-                            500: '#06b6d4',
-                            600: '#0891b2',
-                        }
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.3s ease-out forwards',
-                        'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        slideUp: {
-                            '0%': { opacity: '0', transform: 'translateY(16px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
                         }
                     }
                 }
@@ -57,1684 +39,1152 @@
         }
     </script>
 
-    <!-- مكتبات معالجة البيانات والرسوم البيانية -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <style>
-        /* تنسيقات مخصصة للخلفية الشفافة (Checkerboard) */
-        .checkerboard {
-            background-color: #ffffff;
-            background-image: 
-                linear-gradient(45deg, #e5e7eb 25%, transparent 25%), 
-                linear-gradient(-45deg, #e5e7eb 25%, transparent 25%), 
-                linear-gradient(45deg, transparent 75%, #e5e7eb 75%), 
-                linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
-            background-size: 20px 20px;
-            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-        }
-        .dark .checkerboard {
-            background-color: #1e293b;
-            background-image: 
-                linear-gradient(45deg, #334155 25%, transparent 25%), 
-                linear-gradient(-45deg, #334155 25%, transparent 25%), 
-                linear-gradient(45deg, transparent 75%, #334155 75%), 
-                linear-gradient(-45deg, transparent 75%, #334155 75%);
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
         }
 
-        /* شريط التمرير */
+        /* تأثيرات الانتقال السلس للواجهة */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .view-section.active {
+            display: block;
+        }
+        .view-section-flex {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .view-section-flex.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تحسين شكل شريط التمرير */
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: transparent;
+            background: #f1f5f9;
         }
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 4px;
         }
-        .dark ::-webkit-scrollbar-thumb {
-            background: #475569;
-        }
-
-        /* تنسيقات الطباعة لتصدير التقرير كـ PDF احترافي */
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #excel-report-printable, #excel-report-printable * {
-                visibility: visible;
-            }
-            #excel-report-printable {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: white !important;
-                color: black !important;
-                padding: 20px !important;
-                box-shadow: none !important;
-            }
-            .no-print {
-                display: none !important;
-            }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+<body class="antialiased selection:bg-brand-600 selection:text-white">
 
-    <!-- نظام الإشعارات والرسائل الذكية (Toast Notifications) -->
-    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+    <!-- ===================================================================== -->
+    <!-- نظام الإشعارات المخصص (بديل آمن واحترافي لـ alert)                      -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- نافذة إعداد مفتاح API عند التشغيل المحلي المستقل -->
-    <div id="api-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-slide-up">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-                <h3 class="font-bold text-base flex items-center gap-2">
-                    <i class="ph-bold ph-key text-brand-600"></i>
-                    <span>إعداد الاتصال بالذكاء الاصطناعي</span>
-                </h3>
-                <button onclick="AIServiceGateway.toggleSettingsModal(false)" class="text-slate-400 hover:text-slate-600">
-                    <i class="ph-bold ph-x text-lg"></i>
+    <!-- ===================================================================== -->
+    <!-- 1. واجهة العميل (Public Catalog View)                                  -->
+    <!-- ===================================================================== -->
+    <div id="view-public" class="view-section active min-h-screen flex flex-col">
+        
+        <!-- الشريط العلوي للعميل (خالي تماماً من أي أدوات إدارية) -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                <!-- شعار الشركة -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="AppRouter.navigate('catalog')">
+                    <div class="w-11 h-11 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-md shadow-brand-700/20">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">المجموعة التجارية</h1>
+                        <p class="text-xs text-slate-500 font-medium">الكتالوغ الإلكتروني المعتمد</p>
+                    </div>
+                </div>
+
+                <!-- معلومات تواصل أو تصنيف عام للعميل فقط -->
+                <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <span class="flex items-center gap-1.5 text-brand-700 bg-brand-50 px-3.5 py-1.5 rounded-full">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        تصفح المنتجات المعتمدة
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- قسم الترحيب والتعريف بالكتالوغ -->
+        <section class="bg-gradient-to-l from-slate-900 via-slate-800 to-brand-900 text-white py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl">
+                    <span class="inline-block py-1 px-3 rounded-full bg-white/10 text-brand-100 text-xs font-semibold mb-4 border border-white/10">
+                        الإصدار التجاري 1.0
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 leading-tight">
+                        كتالوغ المنتجات الرسمي
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        استعرض تشكيلتنا المختارة من المنتجات التجارية بكل سهولة ووضوح. تم تصميم هذا الدليل لتوفير تجربة تصفح سريعة ومنظمة لعملائنا وشركائنا.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- المحتوى الرئيسي: شبكة عرض المنتجات -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            
+            <!-- شريط عنوان القسم -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">قائمة المنتجات المعروضة</h3>
+                    <p class="text-sm text-slate-500 mt-1">تصفح المنتجات المتاحة حالياً في الكتالوغ</p>
+                </div>
+                <div class="text-sm text-slate-500 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm self-start sm:self-auto">
+                    العدد المعروض: <span id="public-products-count" class="font-bold text-slate-900">0</span> منتج
+                </div>
+            </div>
+
+            <!-- حاوية بطاقات المنتجات (Product Cards Grid) -->
+            <div id="public-products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- يتم حقن البطاقات أو رسالة الحالة الفارغة هنا برمجياً -->
+            </div>
+
+        </main>
+
+        <!-- تذييل الصفحة (Footer) -->
+        <footer class="bg-white border-t border-slate-200 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+                <p>© 2026 جميع الحقوق محفوظة - كتالوغ المنتجات التجاري.</p>
+                <!-- رابط دخول الإدارة مخصص للمسؤول فقط بطريقة مهنية وغير بارزة للعميل العادي -->
+                <button onclick="AppRouter.navigate('admin-login')" class="text-slate-400 hover:text-slate-700 transition-colors flex items-center gap-1.5 text-xs">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>بوابة الإدارة</span>
                 </button>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                عند تشغيل الملف محلياً على جهازك أو استضافتك الخاصة، أدخل مفتاح <strong>Google Gemini API</strong> ليتم حفظه مؤقتاً في جلستك دون تضمينه في الكود المصدري.
-            </p>
-            <div>
-                <label class="block text-xs font-bold mb-1.5">مفتاح Gemini API</label>
-                <input type="password" id="custom-api-key-input" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-latin focus:outline-none focus:ring-2 focus:ring-brand-500">
+        </footer>
+    </div>
+
+
+    <!-- ===================================================================== -->
+    <!-- 2. بوابة تسجيل الدخول للإدارة (Admin Login Gate)                       -->
+    <!-- ===================================================================== -->
+    <div id="view-admin-login" class="view-section-flex min-h-screen bg-slate-900 items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-800">
+            
+            <!-- رأس بطاقة الدخول -->
+            <div class="bg-slate-50 px-8 py-6 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-brand-500"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">تسجيل دخول الإدارة</h2>
+                        <p class="text-xs text-slate-500">منطقة محمية - للمصرح لهم فقط</p>
+                    </div>
+                </div>
+                <button onclick="AppRouter.navigate('catalog')" class="text-slate-400 hover:text-slate-700 p-2 rounded-lg hover:bg-slate-200/50 transition-colors" title="العودة للكتالوغ">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
             </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="AIServiceGateway.toggleSettingsModal(false)" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">إلغاء</button>
-                <button onclick="AIServiceGateway.saveCustomKey()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold">حفظ وتفعيل</button>
-            </div>
+
+            <!-- نموذج التحقق الأمني -->
+            <form id="admin-login-form" class="p-8 space-y-5">
+                <div>
+                    <label for="admin-email" class="block text-sm font-bold text-slate-700 mb-2">البريد الإلكتروني</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <input type="email" id="admin-email" required autocomplete="email"
+                            class="w-full pr-11 pl-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all text-sm text-left" dir="ltr"
+                            placeholder="admin@catalog.com">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="admin-password" class="block text-sm font-bold text-slate-700 mb-2">كلمة المرور</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="key-round" class="w-5 h-5"></i>
+                        </div>
+                        <input type="password" id="admin-password" required autocomplete="current-password"
+                            class="w-full pr-11 pl-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all text-sm text-left" dir="ltr"
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <!-- صندوق توضيح بيانات الدخول المنشأة للإدارة -->
+                <div class="bg-brand-50 border border-brand-100 rounded-xl p-3.5 text-xs text-brand-800 space-y-1.5">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-600"></i>
+                        بيانات الدخول المخصصة للإدارة:
+                    </p>
+                    <p>البريد الإلكتروني: <code class="bg-white px-2 py-0.5 rounded border border-brand-200 font-mono select-all">admin@catalog.com</code></p>
+                    <p>كلمة المرور: <code class="bg-white px-2 py-0.5 rounded border border-brand-200 font-mono select-all">Admin@2026</code></p>
+                </div>
+
+                <button type="submit" 
+                    class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-lg shadow-slate-900/20 transition-all flex items-center justify-center gap-2">
+                    <span>دخول إلى لوحة التحكم</span>
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                </button>
+            </form>
         </div>
     </div>
 
-    <!-- الشريط العلوي (Header & Navigation) -->
-    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- الشعار -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="AppRouter.navigate('home')">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
-                    <i class="ph-bold ph-sparkle text-xl"></i>
+
+    <!-- ===================================================================== -->
+    <!-- 3. لوحة تحكم الإدارة المستقلة (Protected Admin Dashboard)             -->
+    <!-- ===================================================================== -->
+    <div id="view-admin-dashboard" class="view-section-flex min-h-screen bg-slate-100">
+        
+        <!-- القائمة الجانبية (Sidebar) -->
+        <aside id="admin-sidebar" class="fixed inset-y-0 right-0 z-40 w-64 bg-slate-900 text-slate-300 transform translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-300 ease-in-out flex flex-col">
+            
+            <!-- رأس القائمة الجانبية -->
+            <div class="h-20 px-6 flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white block text-base">لوحة الإدارة</span>
+                        <span class="text-[11px] text-slate-400 block">نظام إدارة الكتالوغ</span>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white font-latin">
-                        Tidjan <span class="text-brand-600 dark:text-brand-500">Tools</span>
-                    </h1>
-                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 -mt-1" data-i18n="tagline">أدوات ذكية، إنجاز أسرع.</p>
-                </div>
+                <button onclick="AdminUI.toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
             </div>
 
-            <!-- قائمة التنقل الرئيسية -->
-            <nav class="hidden md:flex items-center gap-6">
-                <button onclick="AppRouter.navigate('home')" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="nav_home">الرئيسية</button>
-                <button onclick="AppRouter.navigate('bg-remover')" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="nav_bg_tool">إزالة الخلفية</button>
-                <button onclick="AppRouter.navigate('excel-analyzer')" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="nav_excel_tool">محلل Excel الذكي</button>
-                <button onclick="AppRouter.navigate('architecture')" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="nav_arch">البنية التقنية</button>
+            <!-- روابط التنقل في لوحة التحكم -->
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">القائمة الرئيسية</p>
+                
+                <button onclick="AdminUI.switchTab('home')" id="nav-tab-home"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors bg-brand-600 text-white">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>الصفحة الرئيسية</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('products')" id="nav-tab-products"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                    <i data-lucide="package" class="w-5 h-5"></i>
+                    <span>إدارة السلع</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('categories')" id="nav-tab-categories"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                    <i data-lucide="folder-tree" class="w-5 h-5"></i>
+                    <span>الأقسام</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('brands')" id="nav-tab-brands"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                    <span>العلامات</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('settings')" id="nav-tab-settings"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>إعدادات الحساب</span>
+                </button>
             </nav>
 
-            <!-- أدوات التحكم -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- محول اللغة -->
-                <div class="relative">
-                    <select id="lang-selector" onchange="I18nManager.setLanguage(this.value)" class="appearance-none bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold rounded-lg px-3 py-2 pr-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <option value="ar">العربية</option>
-                        <option value="en">English</option>
-                        <option value="fr">Français</option>
-                    </select>
-                    <i class="ph ph-globe absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none text-sm"></i>
+            <!-- تذييل القائمة الجانبية (معاينة الكتالوغ + تسجيل الخروج) -->
+            <div class="p-4 border-t border-slate-800 space-y-2">
+                <button onclick="AppRouter.navigate('catalog')"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>معاينة واجهة العميل</span>
+                </button>
+                <button onclick="AuthService.logout()"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition-colors">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>تسجيل الخروج الآمن</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- غطاء خلفية للقائمة الجانبية على الجوال -->
+        <div id="sidebar-backdrop" onclick="AdminUI.toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-30 hidden lg:hidden"></div>
+
+        <!-- منطقة المحتوى الرئيسية للوحة التحكم -->
+        <div class="flex-1 flex flex-col min-w-0">
+            
+            <!-- الشريط العلوي للوحة التحكم -->
+            <header class="h-20 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20">
+                <div class="flex items-center gap-4">
+                    <button onclick="AdminUI.toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <h2 id="admin-page-title" class="text-lg sm:text-xl font-bold text-slate-900">الصفحة الرئيسية للوحة التحكم</h2>
                 </div>
 
-                <!-- زر الوضع الليلي -->
-                <button onclick="ThemeManager.toggle()" aria-label="تبديل المظهر" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    <i id="theme-icon" class="ph-bold ph-moon text-lg"></i>
-                </button>
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        جلسة إدارية نشطة
+                    </span>
+                    <div class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-sm">
+                        م
+                    </div>
+                </div>
+            </header>
 
-                <!-- زر إعداد API -->
-                <button onclick="AIServiceGateway.toggleSettingsModal(true)" title="إعداد مفتاح API للتشغيل الخارجي" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    <i class="ph-bold ph-key text-lg"></i>
-                </button>
-            </div>
+            <!-- محتوى الأقسام الداخلية للوحة التحكم -->
+            <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto">
+
+                <!-- 1. قسم: الصفحة الرئيسية للوحة التحكم -->
+                <div id="admin-tab-home" class="admin-tab-content space-y-6">
+                    <!-- بطاقة ترحيبية -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">المرحلة الأولى (Version 1.0)</span>
+                                <h3 class="text-2xl font-bold text-slate-900 mt-3">مرحباً بك في لوحة إدارة الكتالوغ</h3>
+                                <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl leading-relaxed">
+                                    تم تأسيس البنية الأساسية للوحة التحكم وفصلها أمنياً بشكل كامل عن واجهة العميل. هذا الهيكل جاهز الآن لاستقبال التطويرات والوظائف الإدارية في المراحل القادمة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات مؤشرات النظام الأساسية -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                                <i data-lucide="package" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">إجمالي السلع</p>
+                                <p id="admin-stat-products" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                <i data-lucide="folder-tree" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">الأقسام</p>
+                                <p id="admin-stat-categories" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">العلامات</p>
+                                <p id="admin-stat-brands" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">حالة الحماية</p>
+                                <p class="text-base font-bold text-emerald-700 mt-1">مفعّلة ومحمية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. قسم: إدارة السلع (إدراج سلعة + صورة + عدة أقسام + علامة واحدة فقط) -->
+                <div id="admin-tab-products" class="admin-tab-content hidden space-y-6">
+                    <!-- نموذج إضافة سلعة جديدة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إدراج سلعة جديدة</h3>
+                            <p class="text-sm text-slate-500 mt-1">أدخل اسم السلعة وصورتها، وحدد الأقسام (يمكن اختيار أكثر من قسم) والعلامة (علامة واحدة فقط).</p>
+                        </div>
+
+                        <form id="form-add-product" class="p-6 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- اسم السلعة -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">اسم السلعة <span class="text-red-500">*</span></label>
+                                    <input type="text" id="product-name" required
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none"
+                                        placeholder="مثال: طقم أدوات كهربائية احترافي">
+                                </div>
+
+                                <!-- صورة السلعة (رفع ملف أو رابط) -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">صورة السلعة <span class="text-red-500">*</span></label>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input type="file" id="product-image-file" accept="image/*"
+                                            class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                                    </div>
+                                    <input type="url" id="product-image-url"
+                                        class="mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                                        placeholder="أو ضع رابط الصورة مباشرة (https://...)">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                                <!-- اختيار العلامة (علامة واحدة فقط) -->
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="product-brand-select" class="text-sm font-bold text-slate-800">العلامة التجارية (علامة واحدة فقط)</label>
+                                        <span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold">اختيار فردي</span>
+                                    </div>
+                                    <select id="product-brand-select"
+                                        class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-600 outline-none">
+                                        <option value="">-- بدون علامة --</option>
+                                    </select>
+                                    <p class="text-xs text-slate-500 mt-2">لا يمكن نسب السلعة إلى أكثر من علامة واحدة.</p>
+                                </div>
+
+                                <!-- اختيار الأقسام (يمكن اختيار عدة أقسام) -->
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label class="text-sm font-bold text-slate-800">الأقسام المدرجة فيها السلعة</label>
+                                        <span class="text-[11px] bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded font-semibold">اختيار متعدد</span>
+                                    </div>
+                                    <div id="product-categories-checkboxes" class="max-h-32 overflow-y-auto space-y-2 p-2 bg-white rounded-lg border border-slate-200">
+                                        <p class="text-xs text-slate-400 text-center py-2">لا توجد أقسام منشأة بعد</p>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-2">يمكنك تحديد قسم واحد أو عدة أقسام لنفس السلعة.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end pt-2">
+                                <button type="submit"
+                                    class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm rounded-xl shadow-md shadow-brand-600/20 transition-all flex items-center gap-2">
+                                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                    <span>إدراج السلعة في الكتالوغ</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- قائمة السلع المدرجة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+                            <h3 class="text-base font-bold text-slate-900">السلع المدرجة حالياً</h3>
+                            <span id="admin-products-badge" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">0 سلعة</span>
+                        </div>
+                        <div id="admin-products-list" class="divide-y divide-slate-200">
+                            <!-- يتم عرض السلع هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. قسم: إدارة الأقسام (إنشاء أقسام) -->
+                <div id="admin-tab-categories" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إنشاء قسم جديد</h3>
+                            <p class="text-sm text-slate-500 mt-1">أنشئ الأقسام لتنظيم السلع وتصنيفها (يمكن إدراج السلعة الواحدة في عدة أقسام).</p>
+                        </div>
+
+                        <form id="form-add-category" class="p-6 flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="category-name" required
+                                class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none"
+                                placeholder="اسم القسم (مثال: الإلكترونيات، الأدوات المنزلية...)">
+                            <button type="submit"
+                                class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 shrink-0">
+                                <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                                <span>إنشاء القسم</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- قائمة الأقسام المنشأة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-base font-bold text-slate-900">الأقسام المتاحة</h3>
+                        </div>
+                        <div id="admin-categories-list" class="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <!-- يتم عرض الأقسام هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. قسم: إدارة العلامات (إنشاء اسم العلامة + صورة العلامة) -->
+                <div id="admin-tab-brands" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إنشاء علامة تجارية جديدة</h3>
+                            <p class="text-sm text-slate-500 mt-1">أدخل اسم العلامة وأدرج صورتها (الشعار)، ثم انسب السلع إليها من قسم إدارة السلع.</p>
+                        </div>
+
+                        <form id="form-add-brand" class="p-6 space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">اسم العلامة <span class="text-red-500">*</span></label>
+                                    <input type="text" id="brand-name" required
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none"
+                                        placeholder="أدخل اسم العلامة">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">صورة العلامة <span class="text-red-500">*</span></label>
+                                    <input type="file" id="brand-image-file" accept="image/*"
+                                        class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                                    <input type="url" id="brand-image-url"
+                                        class="mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                                        placeholder="أو ضع رابط صورة العلامة (https://...)">
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="submit"
+                                    class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition-colors flex items-center gap-2">
+                                    <i data-lucide="award" class="w-4 h-4"></i>
+                                    <span>حفظ العلامة</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- قائمة العلامات المنشأة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-base font-bold text-slate-900">العلامات المسجلة</h3>
+                        </div>
+                        <div id="admin-brands-list" class="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                            <!-- يتم عرض العلامات هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. قسم: إعدادات الحساب -->
+                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إعدادات حساب الإدارة</h3>
+                            <p class="text-sm text-slate-500 mt-1">معلومات الجلسة الحالية وإعدادات الأمان.</p>
+                        </div>
+
+                        <div class="p-6 space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs text-slate-500 block mb-1">البريد الإلكتروني للمسؤول</span>
+                                    <span id="settings-email-display" class="font-bold text-slate-900 font-mono">admin@catalog.com</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs text-slate-500 block mb-1">مستوى الصلاحية</span>
+                                    <span class="font-bold text-brand-700">مدير النظام (Full Access)</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                                <p class="text-xs text-slate-500">محمي بنظام تحقق الجلسة الأمنية.</p>
+                                <button onclick="AuthService.logout()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-colors">
+                                    إنهاء الجلسة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
         </div>
-    </header>
+    </div>
 
-    <!-- المحتوى الرئيسي الديناميكي -->
-    <main id="app-root" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <!-- يتم حقن الواجهات هنا برمجياً -->
-    </main>
-
-    <!-- التذييل -->
-    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto py-8 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="font-bold font-latin text-slate-800 dark:text-slate-200">Tidjan Tools</span>
-                <span class="text-slate-400">|</span>
-                <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="footer_desc">منصة أدوات الذكاء الاصطناعي القابلة للتطوير</span>
-            </div>
-            <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-                <span>Modular AI Core v1.0</span>
-                <span>•</span>
-                <span data-i18n="privacy_note">المعالجة آمنة ولا يتم تخزين ملفاتك</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- =====================================================================
-         البنية البرمجية المعيارية (MODULAR ARCHITECTURE CORE & TOOLS)
-         ===================================================================== -->
+    <!-- ===================================================================== -->
+    <!-- البنية البرمجية المنظمة (Modular Architecture - Ready for Scaling)    -->
+    <!-- ===================================================================== -->
     <script>
         /**
-         * 1. طبقة الترجمة ودعم اللغات المتعددة (I18nManager)
+         * 1. طبقة البيانات (CatalogRepository)
+         * تدير السلع والأقسام والعلامات مع الحفاظ على العلاقات:
+         * - السلعة الواحدة ترتبط بعدة أقسام (categoryIds: Array)
+         * - السلعة الواحدة ترتبط بعلامة واحدة فقط (brandId: String | null)
          */
-        const I18nManager = {
-            currentLang: 'ar',
-            translations: {
-                ar: {
-                    tagline: "أدوات ذكية، إنجاز أسرع.",
-                    nav_home: "الرئيسية",
-                    nav_bg_tool: "إزالة الخلفية",
-                    nav_excel_tool: "محلل Excel الذكي",
-                    nav_arch: "البنية التقنية",
-                    hero_badge: "الجيل الجديد من أدوات الإنتاجية بالذكاء الاصطناعي",
-                    hero_title: "مرحباً بك في منصة Tidjan Tools",
-                    hero_subtitle: "منصة متكاملة مصممة ببنية معيارية حديثة تضم أقوى أدوات الذكاء الاصطناعي لمعالجة الصور وتحليل البيانات بدقة واحترافية عالية.",
-                    hero_cta_bg: "تجربة إزالة الخلفية",
-                    hero_cta_excel: "تحليل ملف Excel",
-                    tools_section_title: "الأدوات المتاحة حالياً",
-                    tools_section_desc: "اختر الأداة المناسبة لمهمتك. كل أداة تعمل كوحدة مستقلة بأعلى كفاءة.",
-                    open_tool: "فتح الأداة",
-                    upcoming_title: "أدوات قادمة في خارطة الطريق",
-                    upcoming_desc: "بفضل البنية المعيارية للمنصة، سيتم إضافة هذه الوحدات قريباً دون التأثير على استقرار النظام.",
-                    coming_soon: "قريباً",
-                    footer_desc: "منصة أدوات الذكاء الاصطناعي القابلة للتطوير",
-                    privacy_note: "معالجة ذكية آمنة ومباشرة",
-                    back_home: "العودة للرئيسية"
-                },
-                en: {
-                    tagline: "Smart Tools, Faster Achievement.",
-                    nav_home: "Home",
-                    nav_bg_tool: "Background Remover",
-                    nav_excel_tool: "AI Excel Analyzer",
-                    nav_arch: "Architecture",
-                    hero_badge: "Next-Gen AI Productivity Suite",
-                    hero_title: "Welcome to Tidjan Tools",
-                    hero_subtitle: "An integrated platform engineered with modular architecture, bringing together advanced AI tools for precision image editing and automated data analytics.",
-                    hero_cta_bg: "Try Background Remover",
-                    hero_cta_excel: "Analyze Excel File",
-                    tools_section_title: "Available AI Tools",
-                    tools_section_desc: "Select a tool to start. Each tool operates as an independent, high-efficiency module.",
-                    open_tool: "Launch Tool",
-                    upcoming_title: "Upcoming Modules Roadmap",
-                    upcoming_desc: "Powered by our modular core, new tools are seamlessly integrated without disrupting existing workflows.",
-                    coming_soon: "Coming Soon",
-                    footer_desc: "Scalable AI Productivity Platform",
-                    privacy_note: "Secure, direct intelligent processing",
-                    back_home: "Back to Home"
-                },
-                fr: {
-                    tagline: "Outils intelligents, réussite plus rapide.",
-                    nav_home: "Accueil",
-                    nav_bg_tool: "Suppression d'arrière-plan",
-                    nav_excel_tool: "Analyseur Excel IA",
-                    nav_arch: "Architecture",
-                    hero_badge: "Nouvelle génération d'outils IA",
-                    hero_title: "Bienvenue sur Tidjan Tools",
-                    hero_subtitle: "Une plateforme intégrée conçue avec une architecture modulaire réunissant des outils d'IA performants pour le traitement d'images et l'analyse de données.",
-                    hero_cta_bg: "Supprimer l'arrière-plan",
-                    hero_cta_excel: "Analyser un fichier Excel",
-                    tools_section_title: "Outils Disponibles",
-                    tools_section_desc: "Choisissez un outil. Chaque module fonctionne de manière autonome.",
-                    open_tool: "Ouvrir l'outil",
-                    upcoming_title: "Prochains Outils (Feuille de route)",
-                    upcoming_desc: "Grâce à notre architecture modulaire, de nouveaux outils seront ajoutés prochainement.",
-                    coming_soon: "Bientôt",
-                    footer_desc: "Plateforme d'outils IA évolutive",
-                    privacy_note: "Traitement sécurisé et direct",
-                    back_home: "Retour à l'accueil"
-                }
+        const CatalogRepository = {
+            _storageKey: 'catalog_system_v2_data',
+            _state: {
+                products: [],   // { id, name, imageUrl, categoryIds: [], brandId: string|null }
+                categories: [], // { id, name }
+                brands: []      // { id, name, imageUrl }
             },
-            setLanguage(lang) {
-                this.currentLang = lang;
-                const html = document.documentElement;
-                html.lang = lang;
-                html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-                this.applyTranslations();
-                AppRouter.refresh();
-            },
-            t(key) {
-                return this.translations[this.currentLang]?.[key] || this.translations['ar'][key] || key;
-            },
-            applyTranslations() {
-                document.querySelectorAll('[data-i18n]').forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    el.textContent = this.t(key);
-                });
-            }
-        };
 
-        /**
-         * 2. مدير المظهر (ThemeManager)
-         */
-        const ThemeManager = {
             init() {
-                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    document.documentElement.classList.add('dark');
+                try {
+                    const saved = localStorage.getItem(this._storageKey);
+                    if (saved) {
+                        this._state = JSON.parse(saved);
+                    }
+                } catch (e) {
+                    console.error('خطأ في قراءة التخزين المحلي:', e);
                 }
-                this.updateIcon();
             },
-            toggle() {
-                document.documentElement.classList.toggle('dark');
-                this.updateIcon();
-            },
-            updateIcon() {
-                const isDark = document.documentElement.classList.contains('dark');
-                const icon = document.getElementById('theme-icon');
-                if (icon) {
-                    icon.className = isDark ? 'ph-bold ph-sun text-lg text-amber-400' : 'ph-bold ph-moon text-lg';
+
+            _save() {
+                try {
+                    localStorage.setItem(this._storageKey, JSON.stringify(this._state));
+                } catch (e) {
+                    UIHelpers.showToast('تنبيه: مساحة التخزين ممتلئة، استخدم روابط صور خارجية أو صوراً أصغر حجماً.', 'error');
                 }
+            },
+
+            // --- عمليات الأقسام ---
+            async getCategories() {
+                return [...this._state.categories];
+            },
+            async addCategory(name) {
+                const newCat = {
+                    id: 'cat_' + Date.now(),
+                    name: name.trim()
+                };
+                this._state.categories.push(newCat);
+                this._save();
+                return newCat;
+            },
+            async deleteCategory(id) {
+                this._state.categories = this._state.categories.filter(c => c.id !== id);
+                // إزالة القسم المحذوف من السلع المرتبطة به
+                this._state.products.forEach(p => {
+                    p.categoryIds = p.categoryIds.filter(cid => cid !== id);
+                });
+                this._save();
+            },
+
+            // --- عمليات العلامات ---
+            async getBrands() {
+                return [...this._state.brands];
+            },
+            async addBrand(name, imageUrl) {
+                const newBrand = {
+                    id: 'brd_' + Date.now(),
+                    name: name.trim(),
+                    imageUrl: imageUrl
+                };
+                this._state.brands.push(newBrand);
+                this._save();
+                return newBrand;
+            },
+            async deleteBrand(id) {
+                this._state.brands = this._state.brands.filter(b => b.id !== id);
+                // فك ارتباط السلع بالعلامة المحذوفة
+                this._state.products.forEach(p => {
+                    if (p.brandId === id) p.brandId = null;
+                });
+                this._save();
+            },
+
+            // --- عمليات السلع ---
+            async getAllProducts() {
+                return [...this._state.products];
+            },
+            async addProduct({ name, imageUrl, categoryIds, brandId }) {
+                const newProduct = {
+                    id: 'prd_' + Date.now(),
+                    name: name.trim(),
+                    imageUrl: imageUrl,
+                    // تعدد الأقسام للسلعة الواحدة
+                    categoryIds: Array.isArray(categoryIds) ? categoryIds : [],
+                    // علامة واحدة فقط للسلعة الواحدة
+                    brandId: brandId || null
+                };
+                this._state.products.unshift(newProduct);
+                this._save();
+                return newProduct;
+            },
+            async deleteProduct(id) {
+                this._state.products = this._state.products.filter(p => p.id !== id);
+                this._save();
             }
         };
 
         /**
-         * 3. نظام الإشعارات الموحد (NotificationService)
+         * 2. طبقة المصادقة والحماية (AuthService)
+         * محمية بالإيميل وكلمة السر المنشأة خصيصاً للإدارة.
          */
-        const NotificationService = {
-            show(message, type = 'info') {
+        const AuthService = {
+            _credentials: {
+                email: 'admin@catalog.com',
+                password: 'Admin@2026'
+            },
+            _isAuthenticated: false,
+            _sessionToken: null,
+
+            isAuthenticated() {
+                return this._isAuthenticated === true && this._sessionToken !== null;
+            },
+
+            login(email, password) {
+                if (email.toLowerCase() === this._credentials.email.toLowerCase() && password === this._credentials.password) {
+                    this._isAuthenticated = true;
+                    this._sessionToken = 'sess_' + Math.random().toString(36).substring(2, 15);
+                    UIHelpers.showToast('تم تسجيل الدخول بنجاح إلى لوحة الإدارة', 'success');
+                    return true;
+                }
+                UIHelpers.showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+                return false;
+            },
+
+            logout() {
+                this._isAuthenticated = false;
+                this._sessionToken = null;
+                UIHelpers.showToast('تم تسجيل الخروج بأمان', 'info');
+                AppRouter.navigate('catalog');
+            }
+        };
+
+        /**
+         * 3. نظام التوجيه وحماية المسارات (AppRouter)
+         * يفصل بشكل صارم بين واجهة العميل ولوحة الإدارة ويمنع الوصول غير المصرح به.
+         */
+        const AppRouter = {
+            currentRoute: 'catalog',
+
+            navigate(route) {
+                // الحارس الأمني (Route Guard): منع الوصول للوحة التحكم بدون مصادقة صالحة
+                if (route === 'admin-dashboard' && !AuthService.isAuthenticated()) {
+                    UIHelpers.showToast('الوصول مرفوض: يرجى تسجيل الدخول أولاً', 'error');
+                    this._renderView('view-admin-login');
+                    return;
+                }
+
+                // إذا كان المدير مسجلاً للدخول وحاول فتح صفحة الدخول، يوجه مباشرة للوحة التحكم
+                if (route === 'admin-login' && AuthService.isAuthenticated()) {
+                    this._renderView('view-admin-dashboard');
+                    return;
+                }
+
+                this.currentRoute = route;
+
+                if (route === 'catalog') {
+                    this._renderView('view-public');
+                    PublicCatalogUI.render();
+                } else if (route === 'admin-login') {
+                    this._renderView('view-admin-login');
+                } else if (route === 'admin-dashboard') {
+                    this._renderView('view-admin-dashboard');
+                    AdminUI.refreshAll();
+                }
+            },
+
+            _renderView(viewId) {
+                // إخفاء جميع الواجهات
+                document.querySelectorAll('.view-section, .view-section-flex').forEach(el => {
+                    el.classList.remove('active');
+                });
+                // إظهار الواجهة المطلوبة فقط
+                const target = document.getElementById(viewId);
+                if (target) {
+                    target.classList.add('active');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        /**
+         * 4. وحدة تحكم واجهة العميل (PublicCatalogUI)
+         * مسؤولة عن عرض المنتجات للعميل فقط بدون أي أدوات إدارية.
+         */
+        const PublicCatalogUI = {
+            async render() {
+                const grid = document.getElementById('public-products-grid');
+                const countEl = document.getElementById('public-products-count');
+                const [products, categories, brands] = await Promise.all([
+                    CatalogRepository.getAllProducts(),
+                    CatalogRepository.getCategories(),
+                    CatalogRepository.getBrands()
+                ]);
+
+                countEl.textContent = products.length;
+
+                if (products.length === 0) {
+                    grid.className = 'w-full';
+                    grid.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-12 sm:p-16 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-5">
+                                <i data-lucide="package-search" class="w-8 h-8"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">الكتالوغ قيد التحديث</h4>
+                            <p class="text-slate-500 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                                لم يتم نشر أي منتجات في الكتالوغ حتى الآن. ستظهر هنا جميع المنتجات المعتمدة فور إضافتها من قبل إدارة الشركة.
+                            </p>
+                        </div>
+                    `;
+                    lucide.createIcons();
+                    return;
+                }
+
+                // عرض بطاقات السلع للعميل مع إظهار العلامة والأقسام إن وجدت
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6';
+                grid.innerHTML = products.map(product => {
+                    const brand = brands.find(b => b.id === product.brandId);
+                    const prodCategories = categories.filter(c => product.categoryIds.includes(c.id));
+
+                    return `
+                    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group">
+                        <div class="aspect-square w-full bg-slate-100 overflow-hidden relative">
+                            <img src="${product.imageUrl}" 
+                                 alt="${product.name}" 
+                                 onerror="this.src='https://placehold.co/600x600/f1f5f9/64748b?text=صورة+السلعة'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            ${brand ? `
+                                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg shadow-sm border border-slate-200/80 flex items-center gap-1.5">
+                                    <img src="${brand.imageUrl}" alt="${brand.name}" class="w-4 h-4 rounded-full object-cover" onerror="this.style.display='none'">
+                                    <span class="text-xs font-bold text-slate-800">${brand.name}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <h4 class="text-base font-bold text-slate-900 line-clamp-2 leading-snug">
+                                ${product.name}
+                            </h4>
+                            ${prodCategories.length > 0 ? `
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${prodCategories.map(cat => `
+                                        <span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md">${cat.name}</span>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </article>
+                `}).join('');
+
+                lucide.createIcons();
+            }
+        };
+
+        /**
+         * 5. وحدة تحكم لوحة الإدارة (AdminUI)
+         */
+        const AdminUI = {
+            switchTab(tabName) {
+                if (!AuthService.isAuthenticated()) {
+                    AppRouter.navigate('admin-login');
+                    return;
+                }
+
+                document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                    btn.classList.remove('bg-brand-600', 'text-white');
+                    btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+                });
+
+                const activeBtn = document.getElementById(`nav-tab-${tabName}`);
+                if (activeBtn) {
+                    activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+                    activeBtn.classList.add('bg-brand-600', 'text-white');
+                }
+
+                document.querySelectorAll('.admin-tab-content').forEach(tab => {
+                    tab.classList.add('hidden');
+                });
+                const targetTab = document.getElementById(`admin-tab-${tabName}`);
+                if (targetTab) {
+                    targetTab.classList.remove('hidden');
+                }
+
+                const titles = {
+                    'home': 'الصفحة الرئيسية للوحة التحكم',
+                    'products': 'إدارة السلع',
+                    'categories': 'إدارة الأقسام',
+                    'brands': 'إدارة العلامات التجارية',
+                    'settings': 'إعدادات الحساب'
+                };
+                document.getElementById('admin-page-title').textContent = titles[tabName] || 'لوحة التحكم';
+
+                const sidebar = document.getElementById('admin-sidebar');
+                if (!sidebar.classList.contains('translate-x-full') && window.innerWidth < 1024) {
+                    this.toggleSidebar();
+                }
+
+                this.refreshAll();
+            },
+
+            toggleSidebar() {
+                const sidebar = document.getElementById('admin-sidebar');
+                const backdrop = document.getElementById('sidebar-backdrop');
+                sidebar.classList.toggle('translate-x-full');
+                backdrop.classList.toggle('hidden');
+            },
+
+            async refreshAll() {
+                if (!AuthService.isAuthenticated()) return;
+
+                const [products, categories, brands] = await Promise.all([
+                    CatalogRepository.getAllProducts(),
+                    CatalogRepository.getCategories(),
+                    CatalogRepository.getBrands()
+                ]);
+
+                // تحديث الإحصائيات
+                document.getElementById('admin-stat-products').textContent = products.length;
+                document.getElementById('admin-stat-categories').textContent = categories.length;
+                document.getElementById('admin-stat-brands').textContent = brands.length;
+                document.getElementById('admin-products-badge').textContent = `${products.length} سلعة`;
+
+                // 1. تحديث قائمة الأقسام (في تبويب الأقسام)
+                const catListEl = document.getElementById('admin-categories-list');
+                if (categories.length === 0) {
+                    catListEl.innerHTML = `<p class="text-sm text-slate-400 col-span-full text-center py-6">لم يتم إنشاء أي أقسام بعد.</p>`;
+                } else {
+                    catListEl.innerHTML = categories.map(cat => `
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="folder" class="w-4 h-4 text-brand-600"></i>
+                                <span class="font-bold text-sm text-slate-800">${cat.name}</span>
+                            </div>
+                            <button onclick="AdminUI.handleDeleteCategory('${cat.id}')" class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition-colors" title="حذف القسم">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+
+                // 2. تحديث قائمة العلامات (في تبويب العلامات)
+                const brandListEl = document.getElementById('admin-brands-list');
+                if (brands.length === 0) {
+                    brandListEl.innerHTML = `<p class="text-sm text-slate-400 col-span-full text-center py-6">لم يتم إنشاء أي علامات بعد.</p>`;
+                } else {
+                    brandListEl.innerHTML = brands.map(brand => `
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-3">
+                                <img src="${brand.imageUrl}" alt="${brand.name}" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=علامة'"
+                                     class="w-12 h-12 rounded-xl object-cover border border-slate-200 bg-white">
+                                <span class="font-bold text-sm text-slate-900">${brand.name}</span>
+                            </div>
+                            <button onclick="AdminUI.handleDeleteBrand('${brand.id}')" class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition-colors" title="حذف العلامة">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+
+                // 3. تحديث خيارات الأقسام والعلامات داخل نموذج إدراج السلعة
+                const brandSelect = document.getElementById('product-brand-select');
+                const currentBrandVal = brandSelect.value;
+                brandSelect.innerHTML = `<option value="">-- بدون علامة --</option>` +
+                    brands.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+                brandSelect.value = currentBrandVal;
+
+                const catCheckboxes = document.getElementById('product-categories-checkboxes');
+                if (categories.length === 0) {
+                    catCheckboxes.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">أنشئ أقساماً أولاً من تبويب (الأقسام)</p>`;
+                } else {
+                    catCheckboxes.innerHTML = categories.map(cat => `
+                        <label class="flex items-center gap-2.5 p-1.5 hover:bg-slate-50 rounded-lg cursor-pointer text-sm text-slate-700">
+                            <input type="checkbox" name="product-categories" value="${cat.id}" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                            <span>${cat.name}</span>
+                        </label>
+                    `).join('');
+                }
+
+                // 4. تحديث قائمة السلع المدرجة
+                const prodListEl = document.getElementById('admin-products-list');
+                if (products.length === 0) {
+                    prodListEl.innerHTML = `<div class="p-10 text-center text-sm text-slate-400">لا توجد سلع مدرجة حتى الآن.</div>`;
+                } else {
+                    prodListEl.innerHTML = products.map(prod => {
+                        const brand = brands.find(b => b.id === prod.brandId);
+                        const prodCats = categories.filter(c => prod.categoryIds.includes(c.id));
+
+                        return `
+                        <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+                            <div class="flex items-center gap-4">
+                                <img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.src='https://placehold.co/120x120/e2e8f0/64748b?text=سلعة'"
+                                     class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0 bg-white">
+                                <div class="space-y-1.5">
+                                    <h4 class="font-bold text-slate-900 text-sm sm:text-base">${prod.name}</h4>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        ${brand ? `
+                                            <span class="inline-flex items-center gap-1 text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-md">
+                                                <i data-lucide="award" class="w-3 h-3"></i>
+                                                ${brand.name}
+                                            </span>
+                                        ` : `<span class="text-xs text-slate-400">بدون علامة</span>`}
+
+                                        ${prodCats.map(c => `
+                                            <span class="text-xs bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-0.5 rounded-md">
+                                                ${c.name}
+                                            </span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="AdminUI.handleDeleteProduct('${prod.id}')"
+                                class="self-end sm:self-center px-3 py-1.5 rounded-lg text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors flex items-center gap-1.5">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span>حذف</span>
+                            </button>
+                        </div>
+                    `}).join('');
+                }
+
+                lucide.createIcons();
+            },
+
+            async handleDeleteCategory(id) {
+                if (!AuthService.isAuthenticated()) return;
+                await CatalogRepository.deleteCategory(id);
+                UIHelpers.showToast('تم حذف القسم', 'info');
+                this.refreshAll();
+            },
+
+            async handleDeleteBrand(id) {
+                if (!AuthService.isAuthenticated()) return;
+                await CatalogRepository.deleteBrand(id);
+                UIHelpers.showToast('تم حذف العلامة', 'info');
+                this.refreshAll();
+            },
+
+            async handleDeleteProduct(id) {
+                if (!AuthService.isAuthenticated()) return;
+                await CatalogRepository.deleteProduct(id);
+                UIHelpers.showToast('تم حذف السلعة من الكتالوغ', 'info');
+                this.refreshAll();
+            }
+        };
+
+        /**
+         * 6. أدوات مساعدة للواجهة ومعالجة الصور (UIHelpers)
+         */
+        const UIHelpers = {
+            // تحويل الملف المرفوع إلى صورة قابلة للعرض أو استخدام الرابط المباشر
+            resolveImageInput(fileInputEl, urlInputEl) {
+                return new Promise((resolve, reject) => {
+                    const file = fileInputEl.files && fileInputEl.files[0];
+                    const url = urlInputEl.value.trim();
+
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => resolve(e.target.result);
+                        reader.onerror = () => reject('فشل قراءة ملف الصورة');
+                        reader.readAsDataURL(file);
+                    } else if (url) {
+                        resolve(url);
+                    } else {
+                        reject('يرجى اختيار صورة من جهازك أو إدخال رابط الصورة');
+                    }
+                });
+            },
+
+            showToast(message, type = 'info') {
                 const container = document.getElementById('toast-container');
                 const toast = document.createElement('div');
                 
                 const styles = {
-                    success: 'bg-emerald-600 text-white border-emerald-500',
-                    error: 'bg-rose-600 text-white border-rose-500',
-                    info: 'bg-slate-800 text-white border-slate-700 dark:bg-slate-800',
-                    warning: 'bg-amber-500 text-white border-amber-400'
+                    success: 'bg-slate-900 text-white border-emerald-500',
+                    error: 'bg-red-600 text-white border-red-800',
+                    info: 'bg-slate-800 text-white border-slate-600'
                 };
+
+                toast.className = `px-4 py-3 rounded-xl shadow-lg border-r-4 text-sm font-medium flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+                toast.innerHTML = `<span>${message}</span>`;
                 
-                const icons = {
-                    success: 'ph-check-circle',
-                    error: 'ph-warning-circle',
-                    info: 'ph-info',
-                    warning: 'ph-warning'
-                };
-
-                toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border ${styles[type]} animate-slide-up transition-all duration-300`;
-                toast.innerHTML = `
-                    <i class="ph-fill ${icons[type]} text-xl shrink-0"></i>
-                    <p class="text-sm font-medium leading-snug">${message}</p>
-                `;
-
                 container.appendChild(toast);
+
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-2', 'opacity-0');
+                });
+
                 setTimeout(() => {
-                    toast.style.opacity = '0';
-                    toast.style.transform = 'translateY(10px)';
+                    toast.classList.add('opacity-0', 'translate-y-2');
                     setTimeout(() => toast.remove(), 300);
-                }, 4000);
+                }, 3500);
             }
         };
 
         /**
-         * 4. طبقة الاتصال بالذكاء الاصطناعي (AIServiceGateway)
+         * تهيئة التطبيق عند اكتمال تحميل الصفحة
          */
-        const AIServiceGateway = {
-            apiKey: "", // يتم حقن المفتاح تلقائياً في بيئة التشغيل، أو إدخاله عبر الإعدادات عند التشغيل المحلي
+        document.addEventListener('DOMContentLoaded', () => {
+            CatalogRepository.init();
+            lucide.createIcons();
 
-            getEffectiveKey() {
-                return sessionStorage.getItem('tidjan_gemini_key') || this.apiKey;
-            },
+            // 1. تسجيل دخول الإدارة بالإيميل وكلمة السر
+            const loginForm = document.getElementById('admin-login-form');
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById('admin-email').value.trim();
+                const passwordInput = document.getElementById('admin-password').value;
 
-            toggleSettingsModal(show) {
-                const modal = document.getElementById('api-settings-modal');
-                if (show) {
-                    document.getElementById('custom-api-key-input').value = sessionStorage.getItem('tidjan_gemini_key') || '';
-                    modal.classList.remove('hidden');
-                } else {
-                    modal.classList.add('hidden');
+                if (AuthService.login(emailInput, passwordInput)) {
+                    loginForm.reset();
+                    AppRouter.navigate('admin-dashboard');
                 }
-            },
+            });
 
-            saveCustomKey() {
-                const val = document.getElementById('custom-api-key-input').value.trim();
-                if (val) {
-                    sessionStorage.setItem('tidjan_gemini_key', val);
-                    NotificationService.show('تم حفظ مفتاح API بنجاح في جلستك الحالية.', 'success');
-                } else {
-                    sessionStorage.removeItem('tidjan_gemini_key');
-                    NotificationService.show('تم مسح المفتاح المخصص.', 'info');
-                }
-                this.toggleSettingsModal(false);
-            },
+            // 2. نموذج إنشاء قسم جديد
+            document.getElementById('form-add-category').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AuthService.isAuthenticated()) return;
+                const nameInput = document.getElementById('category-name');
+                if (!nameInput.value.trim()) return;
 
-            async fetchWithRetry(url, options, maxRetries = 4) {
-                let delay = 1000;
-                for (let attempt = 0; attempt <= maxRetries; attempt++) {
-                    try {
-                        const response = await fetch(url, options);
-                        if (!response.ok) {
-                            const errText = await response.text();
-                            if (response.status === 400 || response.status === 403) {
-                                throw new Error("يرجى التأكد من صحة مفتاح API عبر أيقونة المفتاح في الشريط العلوي.");
-                            }
-                            throw new Error(`HTTP ${response.status}: ${errText}`);
-                        }
-                        return await response.json();
-                    } catch (error) {
-                        if (attempt === maxRetries) throw error;
-                        await new Promise(res => setTimeout(res, delay));
-                        delay *= 2;
-                    }
-                }
-            },
+                await CatalogRepository.addCategory(nameInput.value);
+                nameInput.value = '';
+                UIHelpers.showToast('تم إنشاء القسم بنجاح', 'success');
+                AdminUI.refreshAll();
+            });
 
-            async removeBackgroundAI(base64Image, mimeType, subjectType = 'auto') {
-                const key = this.getEffectiveKey();
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${key}`;
-                
-                const focusInstruction = subjectType === 'product' 
-                    ? "Focus on commercial product packaging, food items, bottles, or boxes." 
-                    : subjectType === 'person' 
-                    ? "Focus on human subject, preserving fine hair strands and natural edges." 
-                    : "Automatically detect the main foreground subject (commercial product, food package, or person).";
-
-                const prompt = `Remove the entire background from this image and replace it with a solid, pure, uniform chroma key bright magenta (#FF00FF) background. 
-CRITICAL RULES:
-1. ${focusInstruction}
-2. DO NOT alter, redraw, distort, or change the shape, colors, logos, branding, or text/labels on the main subject or product packaging in any way. Keep the foreground 100% identical to the original.
-3. Preserve crisp edges, fine hair details, and subtle shadows attached to the object cleanly against the pure #FF00FF background.
-4. No gradients, no shadows cast onto the magenta background—just pure flat #FF00FF behind the exact original subject.`;
-
-                const payload = {
-                    contents: [{
-                        role: "user",
-                        parts: [
-                            { text: prompt },
-                            {
-                                inlineData: {
-                                    mimeType: mimeType,
-                                    data: base64Image
-                                }
-                            }
-                        ]
-                    }],
-                    generationConfig: {
-                        responseModalities: ['IMAGE']
-                    }
-                };
-
-                const result = await this.fetchWithRetry(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-                if (!part) {
-                    throw new Error("لم يتمكن النموذج من إرجاع الصورة المعالجة.");
-                }
-                return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
-            },
-
-            async analyzeExcelDataAI(summaryStats, sampleRows, userPrompt) {
-                const key = this.getEffectiveKey();
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`;
-
-                const systemInstruction = `أنت محلل بيانات وخبير إحصائي أول في منصة Tidjan Tools.
-مهمتك: قراءة الملخص الإحصائي الدقيق (المحسوب برمجياً) وعينة البيانات، وتلبية طلب المستخدم بدقة واحترافية.
-قواعد صارمة:
-1. لا تخمن أي أرقام! اعتمد فقط على الأرقام الدقيقة المرفقة في الملخص الإحصائي.
-2. قدم تحليلاً تنفيذياً منظماً باللغة العربية الفصحى الواضحة.
-3. يجب أن يكون الرد بصيغة JSON حصراً وفق المخطط المطلوب.`;
-
-                const promptData = `
-طلب المستخدم: "${userPrompt || 'قم بإجراء تحليل شامل للبيانات واستخراج أهم المؤشرات والنتائج والتوصيات.'}"
-
-الملخص الإحصائي المحسوب برمجياً بدقة 100%:
-${JSON.stringify(summaryStats, null, 2)}
-
-عينة من أول 15 صف في الجدول لفهم السياق والأعمدة:
-${JSON.stringify(sampleRows, null, 2)}
-`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: promptData }] }],
-                    systemInstruction: { parts: [{ text: systemInstruction }] },
-                    generationConfig: {
-                        responseMimeType: "application/json",
-                        responseSchema: {
-                            type: "OBJECT",
-                            properties: {
-                                reportTitle: { type: "STRING", description: "عنوان احترافي للتقرير" },
-                                executiveSummary: { type: "STRING", description: "ملخص تنفيذي شامل يوضح الصورة العامة" },
-                                userRequestAnswer: { type: "STRING", description: "إجابة مباشرة ودقيقة على سؤال أو طلب المستخدم المحدد" },
-                                keyInsights: {
-                                    type: "ARRAY",
-                                    items: { type: "STRING" },
-                                    description: "أهم 4-6 نتائج وملاحظات إحصائية مستخلصة من الأرقام"
-                                },
-                                dataQualityNotes: {
-                                    type: "ARRAY",
-                                    items: { type: "STRING" },
-                                    description: "ملاحظات حول جودة البيانات، القيم الشاذة، أو البيانات الناقصة"
-                                },
-                                recommendations: {
-                                    type: "ARRAY",
-                                    items: { type: "STRING" },
-                                    description: "توصيات عملية قابلة للتنفيذ مبنية على الأرقام"
-                                }
-                            },
-                            required: ["reportTitle", "executiveSummary", "userRequestAnswer", "keyInsights", "dataQualityNotes", "recommendations"]
-                        }
-                    }
-                };
-
-                const result = await this.fetchWithRetry(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!text) throw new Error("فشل في توليد التقرير التحليلي.");
-                return JSON.parse(text);
-            }
-        };
-
-        /**
-         * 5. سجل الأدوات المركزي (ToolRegistry)
-         */
-        const ToolRegistry = {
-            tools: [],
-            upcomingTools: [
-                {
-                    id: 'pdf-smart-extractor',
-                    name: { ar: 'مستخرج بيانات الفواتير و PDF', en: 'Smart Invoice & PDF Extractor', fr: 'Extracteur PDF Intelligent' },
-                    desc: { ar: 'تحويل الفواتير الورقية وملفات PDF إلى جداول Excel منظمة تلقائياً.', en: 'Convert scanned invoices and PDFs into structured Excel sheets.', fr: 'Convertir des factures PDF en tableaux Excel.' },
-                    icon: 'ph-file-pdf',
-                    color: 'from-rose-500 to-orange-500'
-                },
-                {
-                    id: 'ai-copywriter',
-                    name: { ar: 'صانع المحتوى التسويقي للمنتجات', en: 'Product Copywriting Studio', fr: 'Studio Rédaction Produit' },
-                    desc: { ar: 'كتابة أوصاف احترافية للمنتجات التجارية وإعلانات منصات التواصل.', en: 'Generate persuasive product descriptions and social media ads.', fr: 'Rédiger des descriptions de produits.' },
-                    icon: 'ph-pen-nib',
-                    color: 'from-violet-500 to-purple-600'
-                },
-                {
-                    id: 'voice-transcriber',
-                    name: { ar: 'مفرغ الصوتيات والاجتماعات', en: 'AI Audio & Meeting Transcriber', fr: 'Transcripteur Audio IA' },
-                    desc: { ar: 'تحويل التسجيلات الصوتية والاجتماعات إلى نصوص مكتوبة وملخصات.', en: 'Transcribe audio recordings and meetings into structured notes.', fr: 'Transcrire des enregistrements audio.' },
-                    icon: 'ph-microphone-stage',
-                    color: 'from-emerald-500 to-teal-600'
-                }
-            ],
-            register(toolModule) {
-                this.tools.push(toolModule);
-            },
-            getTool(id) {
-                return this.tools.find(t => t.id === id);
-            },
-            getAllActive() {
-                return this.tools;
-            }
-        };
-
-        /**
-         * =====================================================================
-         * الوحدة الأولى (MODULE 1): أداة إزالة الخلفية بالذكاء الاصطناعي
-         * =====================================================================
-         */
-        const BackgroundRemoverModule = {
-            id: 'bg-remover',
-            name: {
-                ar: 'إزالة الخلفية بالذكاء الاصطناعي',
-                en: 'AI Background Remover',
-                fr: 'Suppression d\'arrière-plan IA'
-            },
-            englishTitle: 'AI Background Remover',
-            desc: {
-                ar: 'تفريغ احترافي لصور المنتجات التجارية والغذائية والأشخاص مع الحفاظ التام على تفاصيل العبوة والشعارات، وتوفير خلفية شفافة PNG أو ملونة.',
-                en: 'Studio-grade background removal for commercial products, packaging, and portraits with crisp edges and transparent PNG export.',
-                fr: 'Suppression professionnelle d\'arrière-plan pour produits commerciaux et portraits avec exportation PNG transparente.'
-            },
-            icon: 'ph-magic-wand',
-            gradient: 'from-brand-600 to-accent-500',
-            badge: 'مناسب للمنتجات والأشخاص',
-
-            state: {
-                originalDataUrl: null,
-                originalBase64: null,
-                mimeType: 'image/png',
-                transparentDataUrl: null,
-                rawChromaDataUrl: null,
-                bgColor: 'transparent',
-                subjectType: 'auto',
-                tolerance: 65,
-                isProcessing: false
-            },
-
-            render() {
-                return `
-                <div class="animate-fade-in space-y-6">
-                    <!-- رأس الأداة -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div class="flex items-center gap-4">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${this.gradient} flex items-center justify-center text-white shadow-lg">
-                                <i class="ph-bold ${this.icon} text-3xl"></i>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${this.name[I18nManager.currentLang]}</h2>
-                                    <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 font-latin">AI Vision</span>
-                                </div>
-                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">${this.desc[I18nManager.currentLang]}</p>
-                            </div>
-                        </div>
-                        <button onclick="AppRouter.navigate('home')" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition-colors">
-                            <i class="ph ph-arrow-right rtl:rotate-0 ltr:rotate-180"></i>
-                            <span>${I18nManager.t('back_home')}</span>
-                        </button>
-                    </div>
-
-                    <!-- منطقة العمل الرئيسية -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        
-                        <!-- لوحة التحكم والإعدادات -->
-                        <div class="lg:col-span-4 space-y-5">
-                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
-                                <h3 class="font-bold text-base flex items-center gap-2 text-slate-800 dark:text-slate-100">
-                                    <i class="ph-bold ph-sliders text-brand-600"></i>
-                                    <span>إعدادات المعالجة</span>
-                                </h3>
-
-                                <!-- رفع الصورة -->
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">1. اختر الصورة من جهازك</label>
-                                    <label for="bg-file-input" class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 rounded-xl cursor-pointer bg-slate-50 dark:bg-slate-800/50 transition-all group">
-                                        <div class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
-                                            <i class="ph-duotone ph-cloud-arrow-up text-3xl text-brand-600 group-hover:scale-110 transition-transform mb-2"></i>
-                                            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">اضغط لرفع صورة أو اسحبها هنا</p>
-                                            <p class="text-xs text-slate-400 mt-1">PNG, JPG, WEBP (منتجات، علب، أشخاص)</p>
-                                        </div>
-                                        <input id="bg-file-input" type="file" accept="image/*" class="hidden" onchange="BackgroundRemoverModule.handleFileUpload(event)" />
-                                    </label>
-                                </div>
-
-                                <!-- نوع العنصر في الصورة -->
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">2. نوع العنصر الرئيسي (لتحسين الحواف)</label>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button type="button" onclick="BackgroundRemoverModule.setSubjectType('auto')" id="subj-auto" class="subj-btn py-2 px-2 rounded-xl border text-xs font-bold transition-all bg-brand-600 text-white border-brand-600">
-                                            تلقائي ذكي
-                                        </button>
-                                        <button type="button" onclick="BackgroundRemoverModule.setSubjectType('product')" id="subj-product" class="subj-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-brand-500 transition-all">
-                                            منتج / عبوة
-                                        </button>
-                                        <button type="button" onclick="BackgroundRemoverModule.setSubjectType('person')" id="subj-person" class="subj-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-brand-500 transition-all">
-                                            شخص / شعر
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- زر التنفيذ -->
-                                <button id="bg-process-btn" onclick="BackgroundRemoverModule.processImage()" disabled class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-accent-600 hover:from-brand-700 hover:to-accent-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 transition-all">
-                                    <i class="ph-bold ph-sparkle text-lg"></i>
-                                    <span>إزالة الخلفية بالذكاء الاصطناعي</span>
-                                </button>
-
-                                <!-- خيارات الخلفية بعد الإزالة -->
-                                <div id="bg-post-controls" class="hidden pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4 animate-fade-in">
-                                    <div>
-                                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">3. لون الخلفية البديلة</label>
-                                        <div class="flex flex-wrap items-center gap-2.5">
-                                            <button onclick="BackgroundRemoverModule.changeBgColor('transparent')" title="شفاف PNG" class="w-9 h-9 rounded-lg border-2 border-brand-500 checkerboard shadow-sm transition-transform hover:scale-105"></button>
-                                            <button onclick="BackgroundRemoverModule.changeBgColor('#ffffff')" title="أبيض ناصع (للمتاجر)" class="w-9 h-9 rounded-lg border border-slate-300 bg-white shadow-sm transition-transform hover:scale-105"></button>
-                                            <button onclick="BackgroundRemoverModule.changeBgColor('#0f172a')" title="أسود فخم" class="w-9 h-9 rounded-lg border border-slate-700 bg-slate-900 shadow-sm transition-transform hover:scale-105"></button>
-                                            <button onclick="BackgroundRemoverModule.changeBgColor('#f8fafc')" title="رمادي فاتح" class="w-9 h-9 rounded-lg border border-slate-300 bg-slate-100 shadow-sm transition-transform hover:scale-105"></button>
-                                            <button onclick="BackgroundRemoverModule.changeBgColor('#fef3c7')" title="كريمي دافئ" class="w-9 h-9 rounded-lg border border-amber-200 bg-amber-100 shadow-sm transition-transform hover:scale-105"></button>
-                                            <label class="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-500 text-white shadow-sm hover:scale-105 transition-transform" title="اختر أي لون">
-                                                <i class="ph-bold ph-eyedropper text-sm"></i>
-                                                <input type="color" onchange="BackgroundRemoverModule.changeBgColor(this.value)" class="sr-only">
-                                            </label>
-                                        </div>
-                                    </div>
-
-                                    <!-- تنعيم الحواف -->
-                                    <div>
-                                        <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
-                                            <span>دقة تنظيف الحواف</span>
-                                            <span id="tolerance-val">65%</span>
-                                        </div>
-                                        <input type="range" min="30" max="110" value="65" oninput="BackgroundRemoverModule.updateTolerance(this.value)" class="w-full accent-brand-600 cursor-pointer">
-                                    </div>
-
-                                    <!-- زر التنزيل -->
-                                    <button onclick="BackgroundRemoverModule.downloadResult()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all">
-                                        <i class="ph-bold ph-download-simple text-lg"></i>
-                                        <span>تنزيل الصورة النهائية (PNG عالي الجودة)</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- تنبيه الحفاظ على المنتج -->
-                            <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-4 rounded-2xl flex items-start gap-3">
-                                <i class="ph-fill ph-shield-check text-amber-600 text-xl shrink-0 mt-0.5"></i>
-                                <p class="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
-                                    <strong>حماية هوية المنتج:</strong> تم ضبط خوارزمية المعالجة للحفاظ على النصوص، الشعارات، وألوان العبوات الغذائية والتجارية دون أي تشويه.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- منطقة المعاينة المقارنة -->
-                        <div class="lg:col-span-8">
-                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm h-full flex flex-col">
-                                <div class="flex items-center justify-between mb-4">
-                                    <h3 class="font-bold text-base text-slate-800 dark:text-slate-100">معاينة النتيجة (قبل / بعد)</h3>
-                                    <span id="bg-status-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">في انتظار رفع الصورة</span>
-                                </div>
-
-                                <div id="bg-preview-area" class="relative flex-grow min-h-[420px] rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 flex items-center justify-center overflow-hidden p-4">
-                                    
-                                    <div id="bg-empty-state" class="text-center max-w-sm space-y-3">
-                                        <div class="w-16 h-16 rounded-2xl bg-slate-200/70 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
-                                            <i class="ph-duotone ph-image text-3xl"></i>
-                                        </div>
-                                        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">لم يتم اختيار صورة بعد</p>
-                                        <p class="text-xs text-slate-400">ارفع صورة منتج أو شخص من القائمة الجانبية لبدء التفريغ الفوري بالذكاء الاصطناعي.</p>
-                                    </div>
-
-                                    <div id="bg-comparison-grid" class="hidden w-full h-full grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-                                        <!-- قبل -->
-                                        <div class="flex flex-col h-full">
-                                            <span class="text-xs font-bold text-slate-500 mb-2 text-center">الصورة الأصلية</span>
-                                            <div class="flex-grow rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 flex items-center justify-center p-2 overflow-hidden min-h-[300px]">
-                                                <img id="bg-img-before" src="" alt="قبل المعالجة" class="max-h-[360px] w-auto object-contain rounded-lg">
-                                            </div>
-                                        </div>
-                                        <!-- بعد -->
-                                        <div class="flex flex-col h-full">
-                                            <span class="text-xs font-bold text-brand-600 dark:text-brand-400 mb-2 text-center">بعد إزالة الخلفية</span>
-                                            <div id="bg-after-wrapper" class="flex-grow rounded-xl border border-slate-200 dark:border-slate-700 checkerboard flex items-center justify-center p-2 overflow-hidden min-h-[300px] transition-colors duration-200">
-                                                <img id="bg-img-after" src="" alt="بعد المعالجة" class="hidden max-h-[360px] w-auto object-contain rounded-lg">
-                                                <div id="bg-after-placeholder" class="text-xs text-slate-400 text-center px-4">
-                                                    اضغط على زر "إزالة الخلفية بالذكاء الاصطناعي" لرؤية النتيجة هنا
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div id="bg-loading-overlay" class="hidden absolute inset-0 bg-white/85 dark:bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center z-10 p-6 text-center">
-                                        <div class="w-14 h-14 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mb-4"></div>
-                                        <h4 class="text-base font-extrabold text-slate-800 dark:text-white">جاري تحليل العنصر وعزل الخلفية...</h4>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs">يقوم الذكاء الاصطناعي بتحديد الحواف الدقيقة والحفاظ على تفاصيل العنصر الأصلي.</p>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                `;
-            },
-
-            setSubjectType(type) {
-                this.state.subjectType = type;
-                document.querySelectorAll('.subj-btn').forEach(btn => {
-                    btn.className = 'subj-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-brand-500 transition-all';
-                });
-                const activeBtn = document.getElementById(`subj-${type}`);
-                if (activeBtn) {
-                    activeBtn.className = 'subj-btn py-2 px-2 rounded-xl border text-xs font-bold transition-all bg-brand-600 text-white border-brand-600';
-                }
-            },
-
-            handleFileUpload(event) {
-                const file = event.target.files[0];
-                if (!file) return;
-
-                if (!file.type.startsWith('image/')) {
-                    NotificationService.show('يرجى اختيار ملف صورة صالح (PNG, JPG, WEBP).', 'error');
-                    return;
-                }
-
-                this.state.mimeType = file.type;
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const dataUrl = e.target.result;
-                    this.state.originalDataUrl = dataUrl;
-                    this.state.originalBase64 = dataUrl.split(',')[1];
-                    this.state.transparentDataUrl = null;
-                    this.state.rawChromaDataUrl = null;
-
-                    document.getElementById('bg-empty-state').classList.add('hidden');
-                    document.getElementById('bg-comparison-grid').classList.remove('hidden');
-                    document.getElementById('bg-img-before').src = dataUrl;
-                    document.getElementById('bg-img-after').classList.add('hidden');
-                    document.getElementById('bg-after-placeholder').classList.remove('hidden');
-                    document.getElementById('bg-post-controls').classList.add('hidden');
-                    document.getElementById('bg-process-btn').disabled = false;
-                    document.getElementById('bg-status-badge').textContent = 'جاهز للمعالجة';
-                    
-                    NotificationService.show('تم تحميل الصورة بنجاح. اضغط على زر الإزالة للبدء.', 'info');
-                };
-                reader.readAsDataURL(file);
-            },
-
-            async processImage() {
-                if (!this.state.originalBase64 || this.state.isProcessing) return;
-
-                this.state.isProcessing = true;
-                document.getElementById('bg-loading-overlay').classList.remove('hidden');
-                document.getElementById('bg-process-btn').disabled = true;
+            // 3. نموذج إنشاء علامة جديدة (اسم + صورة)
+            document.getElementById('form-add-brand').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AuthService.isAuthenticated()) return;
+                const nameInput = document.getElementById('brand-name');
+                const fileInput = document.getElementById('brand-image-file');
+                const urlInput = document.getElementById('brand-image-url');
 
                 try {
-                    const chromaImageUrl = await AIServiceGateway.removeBackgroundAI(
-                        this.state.originalBase64,
-                        this.state.mimeType,
-                        this.state.subjectType
-                    );
-
-                    this.state.rawChromaDataUrl = chromaImageUrl;
-                    const transparentUrl = await this.extractAlphaFromChroma(chromaImageUrl, this.state.tolerance);
-                    this.state.transparentDataUrl = transparentUrl;
-
-                    const imgAfter = document.getElementById('bg-img-after');
-                    imgAfter.src = transparentUrl;
-                    imgAfter.classList.remove('hidden');
-                    document.getElementById('bg-after-placeholder').classList.add('hidden');
-                    document.getElementById('bg-post-controls').classList.remove('hidden');
-                    document.getElementById('bg-status-badge').textContent = 'تمت الإزالة بنجاح ✓';
-                    document.getElementById('bg-status-badge').className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300';
-
-                    NotificationService.show('تمت إزالة الخلفية بنجاح مع الحفاظ على تفاصيل العنصر!', 'success');
-                } catch (error) {
-                    console.error(error);
-                    NotificationService.show('حدث خطأ أثناء معالجة الصورة: ' + error.message, 'error');
-                } finally {
-                    this.state.isProcessing = false;
-                    document.getElementById('bg-loading-overlay').classList.add('hidden');
-                    document.getElementById('bg-process-btn').disabled = false;
+                    const imageUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                    await CatalogRepository.addBrand(nameInput.value, imageUrl);
+                    e.target.reset();
+                    UIHelpers.showToast('تم إنشاء العلامة التجارية بنجاح', 'success');
+                    AdminUI.refreshAll();
+                } catch (errMsg) {
+                    UIHelpers.showToast(errMsg, 'error');
                 }
-            },
+            });
 
-            extractAlphaFromChroma(imageSrc, tolerance = 65) {
-                return new Promise((resolve) => {
-                    const img = new Image();
-                    img.crossOrigin = "Anonymous";
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        canvas.width = img.width;
-                        canvas.height = img.height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0);
+            // 4. نموذج إدراج سلعة جديدة (اسم + صورة + عدة أقسام + علامة واحدة فقط)
+            document.getElementById('form-add-product').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AuthService.isAuthenticated()) return;
 
-                        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                        const data = imgData.data;
+                const nameInput = document.getElementById('product-name');
+                const fileInput = document.getElementById('product-image-file');
+                const urlInput = document.getElementById('product-image-url');
+                const brandSelect = document.getElementById('product-brand-select');
 
-                        const keyR = 255, keyG = 0, keyB = 255;
+                // جمع الأقسام المحددة (متعددة)
+                const selectedCategories = Array.from(
+                    document.querySelectorAll('input[name="product-categories"]:checked')
+                ).map(cb => cb.value);
 
-                        for (let i = 0; i < data.length; i += 4) {
-                            const r = data[i];
-                            const g = data[i + 1];
-                            const b = data[i + 2];
-
-                            const dist = Math.sqrt(
-                                Math.pow(r - keyR, 2) +
-                                Math.pow(g - keyG, 2) +
-                                Math.pow(b - keyB, 2)
-                            );
-
-                            if (dist < tolerance) {
-                                data[i + 3] = 0;
-                            } else if (dist < tolerance + 35) {
-                                const alphaFactor = (dist - tolerance) / 35;
-                                data[i + 3] = Math.round(alphaFactor * 255);
-                                data[i] = Math.min(r, (g + r) * 0.55);
-                                data[i + 2] = Math.min(b, (g + b) * 0.55);
-                            }
-                        }
-
-                        ctx.putImageData(imgData, 0, 0);
-                        resolve(canvas.toDataURL('image/png'));
-                    };
-                    img.src = imageSrc;
-                });
-            },
-
-            async updateTolerance(val) {
-                document.getElementById('tolerance-val').textContent = `${val}%`;
-                this.state.tolerance = parseInt(val, 10);
-                if (this.state.rawChromaDataUrl) {
-                    const updatedUrl = await this.extractAlphaFromChroma(this.state.rawChromaDataUrl, this.state.tolerance);
-                    this.state.transparentDataUrl = updatedUrl;
-                    document.getElementById('bg-img-after').src = updatedUrl;
-                }
-            },
-
-            changeBgColor(color) {
-                this.state.bgColor = color;
-                const wrapper = document.getElementById('bg-after-wrapper');
-                if (color === 'transparent') {
-                    wrapper.classList.add('checkerboard');
-                    wrapper.style.backgroundColor = '';
-                } else {
-                    wrapper.classList.remove('checkerboard');
-                    wrapper.style.backgroundColor = color;
-                }
-            },
-
-            downloadResult() {
-                if (!this.state.transparentDataUrl) return;
-
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-
-                    if (this.state.bgColor !== 'transparent') {
-                        ctx.fillStyle = this.state.bgColor;
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    }
-
-                    ctx.drawImage(img, 0, 0);
-
-                    const link = document.createElement('a');
-                    link.download = `TidjanTools-NoBG-${Date.now()}.png`;
-                    link.href = canvas.toDataURL('image/png', 1.0);
-                    link.click();
-                    NotificationService.show('تم تنزيل الصورة النهائية بجودة عالية!', 'success');
-                };
-                img.src = this.state.transparentDataUrl;
-            }
-        };
-
-        /**
-         * =====================================================================
-         * الوحدة الثانية (MODULE 2): محلل ملفات Excel الذكي
-         * =====================================================================
-         */
-        const ExcelAnalyzerModule = {
-            id: 'excel-analyzer',
-            name: {
-                ar: 'محلل ملفات Excel الذكي',
-                en: 'AI Excel Analyzer',
-                fr: 'Analyseur Excel Intelligent'
-            },
-            englishTitle: 'AI Excel Analyzer',
-            desc: {
-                ar: 'تحويل جداول Excel و CSV إلى تقارير إحصائية وتحليلية متكاملة. حسابات برمجية دقيقة 100% مدعومة بالذكاء الاصطناعي لفهم الطلبات واستخراج التوصيات.',
-                en: 'Transform Excel & CSV spreadsheets into executive analytical reports with programmatic precision and AI-driven insights.',
-                fr: 'Transformez vos fichiers Excel et CSV en rapports statistiques complets avec précision programmatique.'
-            },
-            icon: 'ph-chart-line-up',
-            gradient: 'from-emerald-600 to-teal-500',
-            badge: 'حسابات دقيقة + تقارير PDF/Excel',
-
-            state: {
-                fileName: '',
-                rawRows: [],
-                headers: [],
-                computedStats: null,
-                aiReport: null,
-                chartInstance: null,
-                isAnalyzing: false
-            },
-
-            render() {
-                return `
-                <div class="animate-fade-in space-y-6">
-                    <!-- رأس الأداة -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm no-print">
-                        <div class="flex items-center gap-4">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${this.gradient} flex items-center justify-center text-white shadow-lg">
-                                <i class="ph-bold ${this.icon} text-3xl"></i>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${this.name[I18nManager.currentLang]}</h2>
-                                    <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 font-latin">Data Engine</span>
-                                </div>
-                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">${this.desc[I18nManager.currentLang]}</p>
-                            </div>
-                        </div>
-                        <button onclick="AppRouter.navigate('home')" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition-colors">
-                            <i class="ph ph-arrow-right rtl:rotate-0 ltr:rotate-180"></i>
-                            <span>${I18nManager.t('back_home')}</span>
-                        </button>
-                    </div>
-
-                    <!-- قسم رفع الملف وطلب التحليل -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
-                        <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                            <h3 class="font-bold text-base flex items-center gap-2">
-                                <i class="ph-bold ph-file-xls text-emerald-600"></i>
-                                <span>1. استيراد ملف البيانات</span>
-                            </h3>
-                            <label for="excel-file-input" class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-xl cursor-pointer bg-slate-50 dark:bg-slate-800/50 transition-all group">
-                                <div class="flex flex-col items-center justify-center text-center px-4">
-                                    <i class="ph-duotone ph-microsoft-excel-logo text-3xl text-emerald-600 group-hover:scale-110 transition-transform mb-2"></i>
-                                    <p id="excel-file-label" class="text-sm font-bold text-slate-700 dark:text-slate-200">اختر ملف Excel أو CSV</p>
-                                    <p class="text-xs text-slate-400 mt-1">الصيغ المدعومة: .XLSX, .XLS, .CSV</p>
-                                </div>
-                                <input id="excel-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="ExcelAnalyzerModule.handleFileUpload(event)" />
-                            </label>
-
-                            <div id="excel-quick-meta" class="hidden p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-xs space-y-1">
-                                <div class="flex justify-between font-bold text-emerald-800 dark:text-emerald-300">
-                                    <span>حالة الملف: جاهز للتحليل</span>
-                                    <span id="excel-row-count">0 صف</span>
-                                </div>
-                                <p id="excel-cols-preview" class="text-emerald-700 dark:text-emerald-400 truncate"></p>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-                            <div>
-                                <h3 class="font-bold text-base flex items-center gap-2 mb-2">
-                                    <i class="ph-bold ph-chat-centered-text text-brand-600"></i>
-                                    <span>2. حدد المطلوب تحليله (باللغة الطبيعية)</span>
-                                </h3>
-                                <textarea id="excel-user-prompt" rows="3" placeholder="مثال: احسب إجمالي المبيعات، واطرح الخصومات، ثم استخرج صافي المبيعات لكل عامل، وقارن بين أداء العمال واكتشف القيم الشاذة..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"></textarea>
-                                
-                                <div class="flex flex-wrap gap-2 mt-2">
-                                    <button type="button" onclick="ExcelAnalyzerModule.setPrompt('احسب المجاميع والمتوسطات لكل الأعمدة الرقمية، واكتشف القيم الشاذة والبيانات الناقصة.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-slate-600 dark:text-slate-300 transition-colors">
-                                        + تحليل إحصائي شامل
-                                    </button>
-                                    <button type="button" onclick="ExcelAnalyzerModule.setPrompt('احسب إجمالي المبيعات، واطرح الخصومات، واستخرج صافي الأرباح وقارن الأداء.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-slate-600 dark:text-slate-300 transition-colors">
-                                        + تحليل المبيعات والخصومات والأرباح
-                                    </button>
-                                </div>
-                            </div>
-
-                            <button id="excel-analyze-btn" onclick="ExcelAnalyzerModule.runAnalysis()" disabled class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all">
-                                <i class="ph-bold ph-cpu text-lg"></i>
-                                <span>تنفيذ الحسابات وإصدار التقرير الذكي</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- مؤشر التحميل -->
-                    <div id="excel-loading" class="hidden bg-white dark:bg-slate-900 p-10 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-3">
-                        <div class="w-12 h-12 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mx-auto"></div>
-                        <h4 class="font-bold text-base">جاري معالجة الأرقام برمجياً وصياغة التقرير التنفيذي...</h4>
-                        <p class="text-xs text-slate-500">يتم حساب المجاميع، المتوسطات، الانحرافات، وتدقيق الخلايا الفارغة بدقة 100%.</p>
-                    </div>
-
-                    <!-- منطقة التقرير الاحترافي القابل للطباعة والتصدير -->
-                    <div id="excel-report-container" class="hidden space-y-6 animate-slide-up">
-                        
-                        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white p-4 rounded-2xl shadow-lg no-print">
-                            <div class="flex items-center gap-2">
-                                <i class="ph-fill ph-check-circle text-emerald-400 text-xl"></i>
-                                <span class="text-sm font-bold">التقرير التحليلي جاهز للتصدير والمشاركة</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="ExcelAnalyzerModule.exportToExcel()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition-colors">
-                                    <i class="ph-bold ph-file-xls text-base"></i>
-                                    <span>تنزيل التقرير والبيانات (Excel)</span>
-                                </button>
-                                <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-xs font-bold transition-colors">
-                                    <i class="ph-bold ph-file-pdf text-base"></i>
-                                    <span>حفظ التقرير (PDF / طباعة)</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="excel-report-printable" class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-8">
-                            
-                            <div class="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-latin">Tidjan Tools • AI Analytics Report</span>
-                                    <h2 id="rep-title" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">تقرير تحليل البيانات</h2>
-                                    <p id="rep-meta" class="text-xs text-slate-500 mt-1"></p>
-                                </div>
-                                <div class="text-left rtl:text-left ltr:text-right">
-                                    <div class="inline-block px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">
-                                        دقة حسابية برمجية 100%
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-2">
-                                    <h4 class="font-bold text-sm text-brand-600 dark:text-brand-400 flex items-center gap-2">
-                                        <i class="ph-bold ph-article"></i>
-                                        <span>الملخص التنفيذي</span>
-                                    </h4>
-                                    <p id="rep-exec-summary" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
-                                </div>
-                                <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 space-y-2">
-                                    <h4 class="font-bold text-sm text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
-                                        <i class="ph-bold ph-sparkle"></i>
-                                        <span>نتيجة التحليل المطلوب</span>
-                                    </h4>
-                                    <p id="rep-user-answer" class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium"></p>
-                                </div>
-                            </div>
-
-                            <div>
-                                <h4 class="font-bold text-base mb-4 flex items-center gap-2">
-                                    <i class="ph-bold ph-calculator text-emerald-600"></i>
-                                    <span>المؤشرات الإحصائية الدقيقة (محسوبة برمجياً)</span>
-                                </h4>
-                                <div id="rep-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-                            </div>
-
-                            <div class="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-                                <h4 class="font-bold text-base mb-4 flex items-center gap-2">
-                                    <i class="ph-bold ph-chart-bar text-brand-600"></i>
-                                    <span>التمثيل البياني للمؤشرات</span>
-                                </h4>
-                                <div class="relative h-72 w-full">
-                                    <canvas id="excel-chart-canvas"></canvas>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
-                                    <h5 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                                        <i class="ph-fill ph-lightbulb text-amber-500 text-lg"></i>
-                                        <span>أهم الاستنتاجات</span>
-                                    </h5>
-                                    <ul id="rep-insights-list" class="space-y-2 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside"></ul>
-                                </div>
-
-                                <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
-                                    <h5 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                                        <i class="ph-fill ph-warning-octagon text-rose-500 text-lg"></i>
-                                        <span>جودة البيانات والقيم الشاذة</span>
-                                    </h5>
-                                    <ul id="rep-quality-list" class="space-y-2 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside"></ul>
-                                </div>
-
-                                <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
-                                    <h5 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                                        <i class="ph-fill ph-target text-emerald-500 text-lg"></i>
-                                        <span>التوصيات المقترحة</span>
-                                    </h5>
-                                    <ul id="rep-recommendations-list" class="space-y-2 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside"></ul>
-                                </div>
-                            </div>
-
-                            <div>
-                                <h4 class="font-bold text-base mb-3 flex items-center justify-between">
-                                    <span>معاينة الجدول والبيانات المحللة</span>
-                                    <span class="text-xs font-normal text-slate-400">(يتم تضمين كامل الجدول عند التصدير إلى Excel)</span>
-                                </h4>
-                                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-                                    <table id="rep-data-table" class="w-full text-right text-xs"></table>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-                `;
-            },
-
-            setPrompt(text) {
-                document.getElementById('excel-user-prompt').value = text;
-            },
-
-            handleFileUpload(event) {
-                const file = event.target.files[0];
-                if (!file) return;
-
-                this.state.fileName = file.name;
-                const reader = new FileReader();
-
-                reader.onload = (e) => {
-                    try {
-                        const data = new Uint8Array(e.target.result);
-                        const workbook = XLSX.read(data, { type: 'array' });
-                        const firstSheetName = workbook.SheetNames[0];
-                        const worksheet = workbook.Sheets[firstSheetName];
-                        
-                        const jsonRows = XLSX.utils.sheet_to_json(worksheet, { defval: null });
-
-                        if (!jsonRows || jsonRows.length === 0) {
-                            NotificationService.show('الملف فارغ أو لا يحتوي على جداول صالحة.', 'error');
-                            return;
-                        }
-
-                        this.state.rawRows = jsonRows;
-                        this.state.headers = Object.keys(jsonRows[0]);
-
-                        document.getElementById('excel-file-label').textContent = file.name;
-                        document.getElementById('excel-quick-meta').classList.remove('hidden');
-                        document.getElementById('excel-row-count').textContent = `${jsonRows.length} صف × ${this.state.headers.length} عمود`;
-                        document.getElementById('excel-cols-preview').textContent = `الأعمدة المكتشفة: ${this.state.headers.join(' ، ')}`;
-                        document.getElementById('excel-analyze-btn').disabled = false;
-
-                        NotificationService.show(`تمت قراءة الملف "${file.name}" بنجاح (${jsonRows.length} سجل).`, 'success');
-                    } catch (err) {
-                        console.error(err);
-                        NotificationService.show('تعذر قراءة الملف. تأكد من أنه بصيغة XLSX أو XLS أو CSV صالحة.', 'error');
-                    }
-                };
-
-                reader.readAsArrayBuffer(file);
-            },
-
-            computeExactStatistics(rows, headers) {
-                const stats = {
-                    totalRows: rows.length,
-                    totalColumns: headers.length,
-                    columns: {},
-                    missingDataCount: 0,
-                    derivedCalculations: {}
-                };
-
-                const salesCol = headers.find(h => /مبيعات|sales|amount|revenue|total|إجمالي|سعر|price/i.test(h));
-                const discountCol = headers.find(h => /خصم|discount|تخفيض/i.test(h));
-                const costCol = headers.find(h => /تكلفة|cost|مصروف|expense/i.test(h));
-                const groupCol = headers.find(h => /عامل|موظف|بائع|مندوب|منتج|فئة|قسم|فرع|worker|employee|agent|product|category|region/i.test(h));
-
-                headers.forEach(col => {
-                    let numericValues = [];
-                    let missing = 0;
-
-                    rows.forEach(row => {
-                        const val = row[col];
-                        if (val === null || val === undefined || val === '') {
-                            missing++;
-                            stats.missingDataCount++;
-                        } else {
-                            const num = typeof val === 'number' ? val : parseFloat(String(val).replace(/,/g, ''));
-                            if (!isNaN(num) && isFinite(num)) {
-                                numericValues.push(num);
-                            }
-                        }
-                    });
-
-                    if (numericValues.length > rows.length * 0.5) {
-                        const sum = numericValues.reduce((a, b) => a + b, 0);
-                        const avg = sum / numericValues.length;
-                        const min = Math.min(...numericValues);
-                        const max = Math.max(...numericValues);
-                        
-                        const variance = numericValues.reduce((acc, v) => acc + Math.pow(v - avg, 2), 0) / numericValues.length;
-                        const stdDev = Math.sqrt(variance);
-                        const outliers = numericValues.filter(v => Math.abs(v - avg) > 2.5 * stdDev);
-
-                        stats.columns[col] = {
-                            type: 'numeric',
-                            count: numericValues.length,
-                            missing,
-                            sum: Number(sum.toFixed(2)),
-                            average: Number(avg.toFixed(2)),
-                            min: Number(min.toFixed(2)),
-                            max: Number(max.toFixed(2)),
-                            outliersCount: outliers.length,
-                            outliersSample: outliers.slice(0, 5)
-                        };
-                    } else {
-                        const freq = {};
-                        rows.forEach(r => {
-                            const v = r[col];
-                            if (v !== null && v !== undefined && v !== '') {
-                                freq[v] = (freq[v] || 0) + 1;
-                            }
-                        });
-                        stats.columns[col] = {
-                            type: 'categorical',
-                            uniqueCount: Object.keys(freq).length,
-                            missing,
-                            topCategories: Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 5)
-                        };
-                    }
-                });
-
-                if (salesCol && stats.columns[salesCol]?.type === 'numeric') {
-                    let totalGross = 0;
-                    let totalDiscount = 0;
-                    let totalCost = 0;
-                    const groupedPerformance = {};
-
-                    rows.forEach(row => {
-                        const s = parseFloat(row[salesCol]) || 0;
-                        const d = discountCol ? (parseFloat(row[discountCol]) || 0) : 0;
-                        const c = costCol ? (parseFloat(row[costCol]) || 0) : 0;
-                        const net = s - d;
-                        const profit = net - c;
-
-                        totalGross += s;
-                        totalDiscount += d;
-                        totalCost += c;
-
-                        row['الصافي_المحسوب (Net)'] = Number(net.toFixed(2));
-                        if (costCol) {
-                            row['الربح_المحسوب (Profit)'] = Number(profit.toFixed(2));
-                        }
-
-                        if (groupCol && row[groupCol]) {
-                            const key = String(row[groupCol]);
-                            if (!groupedPerformance[key]) {
-                                groupedPerformance[key] = { count: 0, grossSales: 0, discounts: 0, netSales: 0, profit: 0 };
-                            }
-                            groupedPerformance[key].count += 1;
-                            groupedPerformance[key].grossSales = Number((groupedPerformance[key].grossSales + s).toFixed(2));
-                            groupedPerformance[key].discounts = Number((groupedPerformance[key].discounts + d).toFixed(2));
-                            groupedPerformance[key].netSales = Number((groupedPerformance[key].netSales + net).toFixed(2));
-                            groupedPerformance[key].profit = Number((groupedPerformance[key].profit + profit).toFixed(2));
-                        }
-                    });
-
-                    stats.derivedCalculations = {
-                        salesColumnDetected: salesCol,
-                        discountColumnDetected: discountCol || 'غير موجود',
-                        costColumnDetected: costCol || 'غير موجود',
-                        groupColumnDetected: groupCol || 'غير موجود',
-                        totalGrossSales: Number(totalGross.toFixed(2)),
-                        totalDiscounts: Number(totalDiscount.toFixed(2)),
-                        totalNetSales: Number((totalGross - totalDiscount).toFixed(2)),
-                        totalProfit: costCol ? Number((totalGross - totalDiscount - totalCost).toFixed(2)) : null,
-                        groupedBreakdown: groupedPerformance
-                    };
-                }
-
-                return stats;
-            },
-
-            async runAnalysis() {
-                if (this.state.rawRows.length === 0 || this.state.isAnalyzing) return;
-
-                this.state.isAnalyzing = true;
-                document.getElementById('excel-loading').classList.remove('hidden');
-                document.getElementById('excel-report-container').classList.add('hidden');
-                document.getElementById('excel-analyze-btn').disabled = true;
+                // العلامة المحددة (واحدة فقط)
+                const selectedBrandId = brandSelect.value || null;
 
                 try {
-                    const stats = this.computeExactStatistics(this.state.rawRows, this.state.headers);
-                    this.state.computedStats = stats;
-
-                    const userPrompt = document.getElementById('excel-user-prompt').value.trim();
-                    const sampleRows = this.state.rawRows.slice(0, 15);
-                    
-                    const aiReport = await AIServiceGateway.analyzeExcelDataAI(stats, sampleRows, userPrompt);
-                    this.state.aiReport = aiReport;
-
-                    this.renderReportUI(stats, aiReport);
-
-                    document.getElementById('excel-report-container').classList.remove('hidden');
-                    NotificationService.show('تم إصدار التقرير التحليلي بنجاح!', 'success');
-                } catch (error) {
-                    console.error(error);
-                    NotificationService.show('حدث خطأ أثناء تحليل البيانات: ' + error.message, 'error');
-                } finally {
-                    this.state.isAnalyzing = false;
-                    document.getElementById('excel-loading').classList.add('hidden');
-                    document.getElementById('excel-analyze-btn').disabled = false;
+                    const imageUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                    await CatalogRepository.addProduct({
+                        name: nameInput.value,
+                        imageUrl: imageUrl,
+                        categoryIds: selectedCategories,
+                        brandId: selectedBrandId
+                    });
+                    e.target.reset();
+                    UIHelpers.showToast('تم إدراج السلعة بنجاح', 'success');
+                    AdminUI.refreshAll();
+                } catch (errMsg) {
+                    UIHelpers.showToast(errMsg, 'error');
                 }
-            },
+            });
 
-            renderReportUI(stats, aiReport) {
-                document.getElementById('rep-title').textContent = aiReport.reportTitle;
-                document.getElementById('rep-meta').textContent = `الملف المصدر: ${this.state.fileName} | عدد السجلات: ${stats.totalRows} | تاريخ التقرير: ${new Date().toLocaleDateString('ar-EG')}`;
-                document.getElementById('rep-exec-summary').textContent = aiReport.executiveSummary;
-                document.getElementById('rep-user-answer').textContent = aiReport.userRequestAnswer;
-
-                const kpiGrid = document.getElementById('rep-kpi-grid');
-                kpiGrid.innerHTML = '';
-
-                const kpiItems = [];
-                if (stats.derivedCalculations?.totalGrossSales !== undefined) {
-                    kpiItems.push({ label: 'إجمالي المبيعات', value: stats.derivedCalculations.totalGrossSales.toLocaleString(), sub: stats.derivedCalculations.salesColumnDetected, color: 'text-brand-600' });
-                    if (stats.derivedCalculations.discountColumnDetected !== 'غير موجود') {
-                        kpiItems.push({ label: 'إجمالي الخصومات', value: stats.derivedCalculations.totalDiscounts.toLocaleString(), sub: stats.derivedCalculations.discountColumnDetected, color: 'text-amber-600' });
-                        kpiItems.push({ label: 'صافي المبيعات', value: stats.derivedCalculations.totalNetSales.toLocaleString(), sub: 'بعد طرح الخصومات', color: 'text-emerald-600' });
-                    }
-                    if (stats.derivedCalculations.totalProfit !== null) {
-                        kpiItems.push({ label: 'صافي الربح المحسوب', value: stats.derivedCalculations.totalProfit.toLocaleString(), sub: 'بعد التكاليف والخصومات', color: 'text-teal-600' });
-                    }
-                }
-
-                Object.entries(stats.columns).forEach(([colName, colData]) => {
-                    if (colData.type === 'numeric' && kpiItems.length < 4) {
-                        kpiItems.push({
-                            label: `مجموع: ${colName}`,
-                            value: colData.sum.toLocaleString(),
-                            sub: `المتوسط: ${colData.average.toLocaleString()} | الأعلى: ${colData.max.toLocaleString()}`,
-                            color: 'text-slate-900 dark:text-white'
-                        });
-                    }
-                });
-
-                kpiItems.slice(0, 4).forEach(item => {
-                    kpiGrid.innerHTML += `
-                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-                            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${item.label}</p>
-                            <p class="text-2xl font-extrabold font-latin mt-1 ${item.color}">${item.value}</p>
-                            <p class="text-[11px] text-slate-400 mt-1">${item.sub}</p>
-                        </div>
-                    `;
-                });
-
-                const fillList = (id, items) => {
-                    const ul = document.getElementById(id);
-                    ul.innerHTML = (items || []).map(txt => `<li class="leading-relaxed">${txt}</li>`).join('');
-                };
-                fillList('rep-insights-list', aiReport.keyInsights);
-                fillList('rep-quality-list', aiReport.dataQualityNotes);
-                fillList('rep-recommendations-list', aiReport.recommendations);
-
-                this.renderChart(stats);
-                this.renderDataTable();
-            },
-
-            renderChart(stats) {
-                const ctx = document.getElementById('excel-chart-canvas').getContext('2d');
-                if (this.state.chartInstance) {
-                    this.state.chartInstance.destroy();
-                }
-
-                let labels = [];
-                let datasetValues = [];
-                let chartLabel = 'القيم الإجمالية';
-
-                const grouped = stats.derivedCalculations?.groupedBreakdown;
-                if (grouped && Object.keys(grouped).length > 0) {
-                    const entries = Object.entries(grouped).slice(0, 12);
-                    labels = entries.map(e => e[0]);
-                    datasetValues = entries.map(e => e[1].netSales);
-                    chartLabel = `صافي المبيعات حسب (${stats.derivedCalculations.groupColumnDetected})`;
-                } else {
-                    const numCols = Object.entries(stats.columns).filter(([_, c]) => c.type === 'numeric').slice(0, 8);
-                    labels = numCols.map(([name]) => name);
-                    datasetValues = numCols.map(([_, c]) => c.sum);
-                    chartLabel = 'مجموع القيم لكل عمود رقمي';
-                }
-
-                this.state.chartInstance = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: labels,
-                        datasets: [{
-                            label: chartLabel,
-                            data: datasetValues,
-                            backgroundColor: 'rgba(79, 70, 229, 0.8)',
-                            borderColor: 'rgba(79, 70, 229, 1)',
-                            borderWidth: 1,
-                            borderRadius: 8
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                labels: { font: { family: 'Cairo' } }
-                            }
-                        },
-                        scales: {
-                            y: { beginAtZero: true }
-                        }
-                    }
-                });
-            },
-
-            renderDataTable() {
-                const table = document.getElementById('rep-data-table');
-                const rows = this.state.rawRows.slice(0, 15);
-                if (rows.length === 0) return;
-
-                const cols = Object.keys(rows[0]);
-                const thead = `
-                    <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
-                        <tr>
-                            ${cols.map(c => `<th class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 whitespace-nowrap">${c}</th>`).join('')}
-                        </tr>
-                    </thead>
-                `;
-                const tbody = `
-                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-                        ${rows.map(r => `
-                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                                ${cols.map(c => `<td class="px-4 py-2.5 whitespace-nowrap text-slate-600 dark:text-slate-300">${r[c] !== null && r[c] !== undefined ? r[c] : '-'}</td>`).join('')}
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                `;
-                table.innerHTML = thead + tbody;
-            },
-
-            exportToExcel() {
-                if (!this.state.rawRows.length) return;
-
-                const wb = XLSX.utils.book_new();
-                const wsData = XLSX.utils.json_to_sheet(this.state.rawRows);
-                XLSX.utils.book_append_sheet(wb, wsData, "البيانات_المحللة");
-
-                if (this.state.aiReport) {
-                    const summaryRows = [
-                        ["عنوان التقرير", this.state.aiReport.reportTitle],
-                        ["الملخص التنفيذي", this.state.aiReport.executiveSummary],
-                        ["إجابة طلب المستخدم", this.state.aiReport.userRequestAnswer],
-                        ["", ""],
-                        ["أهم الاستنتاجات", ""],
-                        ...this.state.aiReport.keyInsights.map(i => ["•", i]),
-                        ["", ""],
-                        ["التوصيات", ""],
-                        ...this.state.aiReport.recommendations.map(r => ["•", r])
-                    ];
-                    const wsReport = XLSX.utils.aoa_to_sheet(summaryRows);
-                    XLSX.utils.book_append_sheet(wb, wsReport, "التقرير_التنفيذي");
-                }
-
-                XLSX.writeFile(wb, `TidjanTools-Report-${Date.now()}.xlsx`);
-                NotificationService.show('تم تنزيل ملف Excel الشامل بنجاح!', 'success');
-            }
-        };
-
-        // تسجيل الأدوات في السجل المركزي
-        ToolRegistry.register(BackgroundRemoverModule);
-        ToolRegistry.register(ExcelAnalyzerModule);
-
-        /**
-         * =====================================================================
-         * 6. نظام التوجيه وبناء الواجهات (AppRouter)
-         * =====================================================================
-         */
-        const AppRouter = {
-            currentRoute: 'home',
-
-            navigate(route) {
-                this.currentRoute = route;
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                this.render();
-            },
-
-            refresh() {
-                this.render();
-            },
-
-            render() {
-                const root = document.getElementById('app-root');
-                
-                if (this.currentRoute === 'home') {
-                    root.innerHTML = this.renderHomeView();
-                } else if (this.currentRoute === 'architecture') {
-                    root.innerHTML = this.renderArchitectureView();
-                } else {
-                    const tool = ToolRegistry.getTool(this.currentRoute);
-                    if (tool) {
-                        root.innerHTML = tool.render();
-                    } else {
-                        root.innerHTML = this.renderHomeView();
-                    }
-                }
-                I18nManager.applyTranslations();
-            },
-
-            renderHomeView() {
-                const lang = I18nManager.currentLang;
-                const activeTools = ToolRegistry.getAllActive();
-
-                return `
-                <div class="space-y-14 animate-fade-in">
-                    
-                    <!-- القسم الترحيبي -->
-                    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white p-8 sm:p-12 lg:p-16 shadow-2xl">
-                        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:20px_20px]"></div>
-                        <div class="relative z-10 max-w-3xl space-y-6">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-bold text-accent-500">
-                                <i class="ph-fill ph-sparkle"></i>
-                                <span data-i18n="hero_badge">${I18nManager.t('hero_badge')}</span>
-                            </div>
-                            
-                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                                <span data-i18n="hero_title">${I18nManager.t('hero_title')}</span>
-                            </h1>
-                            
-                            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
-                                ${I18nManager.t('hero_subtitle')}
-                            </p>
-
-                            <div class="flex flex-wrap items-center gap-4 pt-2">
-                                <button onclick="AppRouter.navigate('bg-remover')" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-lg shadow-brand-600/30 flex items-center gap-2 transition-all hover:-translate-y-0.5">
-                                    <i class="ph-bold ph-magic-wand text-lg"></i>
-                                    <span data-i18n="hero_cta_bg">${I18nManager.t('hero_cta_bg')}</span>
-                                </button>
-                                <button onclick="AppRouter.navigate('excel-analyzer')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white font-bold text-sm flex items-center gap-2 transition-all hover:-translate-y-0.5">
-                                    <i class="ph-bold ph-chart-line-up text-lg"></i>
-                                    <span data-i18n="hero_cta_excel">${I18nManager.t('hero_cta_excel')}</span>
-                                </button>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- قسم الأدوات المتاحة حالياً -->
-                    <section class="space-y-6">
-                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                            <div>
-                                <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white" data-i18n="tools_section_title">${I18nManager.t('tools_section_title')}</h2>
-                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="tools_section_desc">${I18nManager.t('tools_section_desc')}</p>
-                            </div>
-                            <span class="text-xs font-bold text-brand-600 dark:text-brand-400 font-latin">${activeTools.length} Active Modules</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            ${activeTools.map(tool => `
-                                <div class="group bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                                    <div class="space-y-4">
-                                        <div class="flex items-start justify-between">
-                                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${tool.gradient} flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
-                                                <i class="ph-bold ${tool.icon} text-3xl"></i>
-                                            </div>
-                                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-latin">
-                                                ${tool.englishTitle}
-                                            </span>
-                                        </div>
-
-                                        <div>
-                                            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                                                ${tool.name[lang]}
-                                            </h3>
-                                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                                                ${tool.desc[lang]}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                            <span>${tool.badge}</span>
-                                        </span>
-                                        <button onclick="AppRouter.navigate('${tool.id}')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-brand-600 hover:bg-brand-600 dark:hover:bg-brand-500 text-white text-xs font-bold transition-colors">
-                                            <span data-i18n="open_tool">${I18nManager.t('open_tool')}</span>
-                                            <i class="ph-bold ph-arrow-left rtl:rotate-0 ltr:rotate-180"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </section>
-
-                    <!-- قسم الأدوات المستقبلية -->
-                    <section class="space-y-6">
-                        <div>
-                            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="upcoming_title">${I18nManager.t('upcoming_title')}</h2>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="upcoming_desc">${I18nManager.t('upcoming_desc')}</p>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            ${ToolRegistry.upcomingTools.map(item => `
-                                <div class="bg-white/60 dark:bg-slate-900/60 rounded-2xl p-6 border border-dashed border-slate-300 dark:border-slate-800 flex flex-col justify-between opacity-85 hover:opacity-100 transition-opacity">
-                                    <div class="space-y-3">
-                                        <div class="flex items-center justify-between">
-                                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white opacity-80">
-                                                <i class="ph-bold ${item.icon} text-xl"></i>
-                                            </div>
-                                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300" data-i18n="coming_soon">
-                                                ${I18nManager.t('coming_soon')}
-                                            </span>
-                                        </div>
-                                        <h4 class="font-bold text-base text-slate-800 dark:text-slate-200">${item.name[lang]}</h4>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${item.desc[lang]}</p>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </section>
-
-                </div>
-                `;
-            },
-
-            renderArchitectureView() {
-                return `
-                <div class="animate-fade-in max-w-4xl mx-auto space-y-6">
-                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
-                            <div>
-                                <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">البنية التقنية المعيارية (Modular Architecture)</h2>
-                                <p class="text-sm text-slate-500 mt-1">كيف تم تصميم منصة Tidjan Tools للتوسع المستمر</p>
-                            </div>
-                            <button onclick="AppRouter.navigate('home')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">العودة</button>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
-                                <h3 class="font-bold text-brand-600">1. سجل الأدوات المركزي (ToolRegistry)</h3>
-                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                    كل أداة هي كائن برمجي مستقل يحتوي على حالته (State) وواجهته (Render) ومنطقه الخاص. لإضافة أداة جديدة مستقبلاً، يتم تسجيلها عبر <code>ToolRegistry.register(NewTool)</code> دون تعديل نواة النظام.
-                                </p>
-                            </div>
-                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
-                                <h3 class="font-bold text-emerald-600">2. بوابة الذكاء الاصطناعي الموحدة (AIServiceGateway)</h3>
-                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                    طبقة وسيطة تفصل واجهة المستخدم عن نماذج الذكاء الاصطناعي، تدعم التراجع الأسي (Exponential Backoff) وحماية المفاتيح، وجاهزة للربط مع خوادم المصادقة والاشتراكات مستقبلاً.
-                                </p>
-                            </div>
-                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
-                                <h3 class="font-bold text-amber-600">3. المعالجة الهجينة للبيانات والصور</h3>
-                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                    في أداة Excel: يتم تنفيذ كافة العمليات الحسابية برمجياً بدقة 100% أولاً، ثم يتولى الذكاء الاصطناعي التفسير والاستنتاج. وفي أداة الصور: يدمج النظام الرؤية الحاسوبية مع معالجة البكسلات لإنتاج شفافية PNG نقية.
-                                </p>
-                            </div>
-                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
-                                <h3 class="font-bold text-purple-600">4. التوسع المستقبلي (Accounts & Credits)</h3>
-                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                    تم تجهيز شريط التنقل وبوابة الخدمات لاستقبال وحدة إدارة المستخدمين (Auth Module) ونظام الرصيد والاشتراكات (Billing/Credits) كوحدات إضافية مستقلة.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                `;
-            }
-        };
-
-        // تهيئة التطبيق عند اكتمال التحميل
-        window.addEventListener('DOMContentLoaded', () => {
-            ThemeManager.init();
-            AppRouter.render();
+            // تحميل الواجهة الافتراضية (واجهة كتالوغ العميل)
+            AppRouter.navigate('catalog');
         });
     </script>
 </body>
