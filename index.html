@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتالوغ المنتجات | البوابة التجارية</title>
+    
+    <!-- استدعاء خط تجوال (Tajawal) من Google Fonts لدعم اللغة العربية بشكل احترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#27ae60',
+                            600: '#1e8e4e',
+                            700: '#166d3b',
+                            800: '#0f4c29',
+                            900: '#09311a',
+                        },
+                        sabri: {
+                            blue: '#1e8e4e',
+                            blueDark: '#0f4c29',
+                            yellow: '#fdd817',
+                            yellowLight: '#fef08a',
+                            orange: '#27ae60',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* تنسيقات الوضع الليلي لواجهة البائعين */
+        html.dark #view-public {
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        html.dark #view-public header,
+        html.dark #view-public footer,
+        html.dark #view-public #public-menu-dropdown,
+        html.dark #view-public #public-layout-switcher-bar,
+        html.dark #view-public #public-search-live-results,
+        html.dark #view-public article,
+        html.dark #view-public #public-categories-grid > div,
+        html.dark #view-public #public-brands-grid > div,
+        html.dark #view-public #public-product-fullscreen-modal,
+        html.dark #view-public #public-product-fullscreen-modal > div:first-child {
+            background-color: #111827 !important;
+            border-color: #1f2937 !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark #view-public #public-product-fullscreen-content > div:first-child {
+            background-color: #111827 !important;
+            border-color: #1f2937 !important;
+        }
+        html.dark #view-public #public-product-fullscreen-content > div:first-child > div:last-child {
+            background-color: #0f172a !important;
+        }
+        html.dark #view-public input#public-product-search,
+        html.dark #view-public #public-products-count,
+        html.dark #view-public #public-categories-count,
+        html.dark #view-public #public-brands-count,
+        html.dark #view-public .bg-white {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+        }
+        html.dark #view-public .bg-slate-100,
+        html.dark #view-public .bg-slate-50 {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark #view-public .text-slate-900,
+        html.dark #view-public .text-slate-800 {
+            color: #f8fafc !important;
+        }
+        html.dark #view-public .text-slate-700,
+        html.dark #view-public .text-slate-600,
+        html.dark #view-public .text-slate-500 {
+            color: #cbd5e1 !important;
+        }
+        html.dark #view-public .border-slate-200,
+        html.dark #view-public .border-slate-100 {
+            border-color: #1f2937 !important;
+        }
+
+        /* تأثيرات الانتقال السلس للواجهة */
+        .view-section {
+            display: none !important;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .view-section.active {
+            display: block !important;
+        }
+        .view-section-flex {
+            display: none !important;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .view-section-flex.active {
+            display: flex !important;
+        }
+        .view-section-col {
+            display: none !important;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .view-section-col.active {
+            display: flex !important;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تحسين شكل شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. بوابة دخول البائعين (Vendor / Client Access Gate)                  -->
+    <!-- ===================================================================== -->
+    <div id="view-vendor-login" class="view-section-flex active min-h-screen bg-gradient-to-br from-sabri-blueDark via-sabri-blue to-brand-600 items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border-t-4 border-sabri-yellow">
+            <div class="p-8 text-center border-b border-slate-100 bg-slate-50/70">
+                <!-- حاوية الشعار الديناميكي (الافتراضي أو الموسمي) -->
+                <div id="vendor-login-logo-container" class="flex items-center justify-center mb-3">
+                    <!-- شعار Selsabil Delivery الافتراضي -->
+                    <svg viewBox="0 0 320 115" class="h-16 w-auto mx-auto drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" aria-label="شعار Selsabil Delivery">
+                        <path d="M 258 34 C 258 18, 275 10, 294 12 C 292 28, 276 36, 258 34 Z" fill="#fdd817"/>
+                        <text x="160" y="65" text-anchor="middle" fill="#27ae60" font-family="'Trebuchet MS', Arial, sans-serif" font-weight="900" font-size="56" letter-spacing="-1">Selsabil</text>
+                        <polygon points="22,74 162,74 157,91 17,91" fill="#fdd817"/>
+                        <text x="234" y="91" text-anchor="middle" fill="#fdd817" stroke="#0f4c29" stroke-width="0.6" font-family="'Trebuchet MS', Arial, sans-serif" font-style="italic" font-weight="900" font-size="27">Delivery</text>
+                        <text x="155" y="106" text-anchor="middle" fill="#1e8e4e" font-family="Arial, sans-serif" font-weight="bold" font-size="11.2" letter-spacing="0.4">distribution agroalimentaire en gros</text>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-extrabold text-slate-900">بوابة دخول البائعين</h2>
+                <p class="text-xs text-slate-500 mt-1">أدخل الرمز المكون من 3 خانات بعد <span class="font-mono font-bold text-sabri-blue">sld</span> للدخول إلى كتالوغ سلعك</p>
+            </div>
+
+            <form id="vendor-login-form" class="p-8 space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-3 text-center">رمز الدخول الخاص بالبائع</label>
+                    <!-- حقل الرمز: sld ثابتة + 3 خانات فارغة يدخلها البائع -->
+                    <div class="flex items-center justify-center gap-2" dir="ltr">
+                        <div class="px-4 py-3.5 bg-sabri-blueDark text-sabri-yellow font-mono font-extrabold text-xl rounded-xl tracking-widest select-none shadow-inner border border-sabri-blueDark">
+                            sld
+                        </div>
+                        <span class="text-slate-400 font-bold text-xl">-</span>
+                        <input type="text" id="vendor-code-suffix" maxlength="3" required autocomplete="off" autocapitalize="none" spellcheck="false"
+                            class="w-32 px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-xl text-slate-900 font-mono font-extrabold text-xl text-center tracking-[0.35em] lowercase focus:bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all"
+                            placeholder="•••">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3.5 px-4 bg-sabri-blue hover:bg-sabri-blueDark text-sabri-yellow font-extrabold rounded-xl shadow-lg shadow-sabri-blue/25 transition-all flex items-center justify-center gap-2 text-base">
+                    <span>دخول</span>
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+            </form>
+
+            <!-- تذييل بوابة الدخول النظيف بدون أي أزرار إضافية -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 text-center text-xs text-slate-500">
+                <span>تصميم: <strong class="text-slate-700">تيجان تيجان</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. واجهة البائع بعد تسجيل الدخول (Vendor Catalog View)                -->
+    <!-- ===================================================================== -->
+    <div id="view-public" class="view-section-col min-h-screen">
+        
+        <!-- الشريط العلوي للبائع -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+                <!-- شعار الشركة الديناميكي (الافتراضي أو الموسمي) -->
+                <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="PublicCatalogUI.switchSection('products')">
+                    <div id="public-header-logo-container" class="flex items-center justify-center">
+                        <!-- رسم SVG مطابق لشعار Selsabil Delivery -->
+                        <svg viewBox="0 0 320 115" class="h-12 sm:h-14 w-auto drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" aria-label="شعار Selsabil Delivery">
+                            <path d="M 258 34 C 258 18, 275 10, 294 12 C 292 28, 276 36, 258 34 Z" fill="#fdd817"/>
+                            <text x="160" y="65" text-anchor="middle" fill="#27ae60" font-family="'Trebuchet MS', Arial, sans-serif" font-weight="900" font-size="56" letter-spacing="-1">Selsabil</text>
+                            <polygon points="22,74 162,74 157,91 17,91" fill="#fdd817"/>
+                            <text x="234" y="91" text-anchor="middle" fill="#fdd817" stroke="#0f4c29" stroke-width="0.6" font-family="'Trebuchet MS', Arial, sans-serif" font-style="italic" font-weight="900" font-size="27">Delivery</text>
+                            <text x="155" y="106" text-anchor="middle" fill="#1e8e4e" font-family="Arial, sans-serif" font-weight="bold" font-size="11.2" letter-spacing="0.4">distribution agroalimentaire en gros</text>
+                        </svg>
+                    </div>
+                    <div class="hidden md:block border-r border-slate-200 pr-3">
+                        <h1 class="text-base font-extrabold text-slate-900 tracking-tight">Selsabil Delivery</h1>
+                        <p id="active-vendor-badge" class="text-xs text-brand-700 font-bold">مرحباً بالبائع</p>
+                    </div>
+                </div>
+
+                <!-- زر الليل والنهار + زر القائمة (ثلاث خطوط) والقائمة المستطيلة المنسدلة للبائع -->
+                <div class="flex items-center gap-2">
+                    <!-- زر التبديل بين الوضع الليلي والنهاري -->
+                    <button type="button" onclick="PublicCatalogUI.toggleTheme()" id="public-theme-toggle-btn"
+                        aria-label="تبديل الوضع الليلي والنهاري"
+                        title="تبديل الوضع الليلي / النهاري"
+                        class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 transition-colors flex items-center gap-2 border border-slate-200/70">
+                        <i id="public-theme-icon" data-lucide="moon" class="w-5 h-5 text-sabri-blue"></i>
+                        <span id="public-theme-label" class="text-xs font-bold hidden sm:inline">ليلي</span>
+                    </button>
+
+                    <div class="relative" id="public-menu-wrapper">
+                        <button onclick="PublicCatalogUI.toggleMenu(event)" id="public-menu-toggle-btn"
+                            aria-label="فتح القائمة"
+                            class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 transition-colors flex items-center gap-2 border border-slate-200/70">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                            <span class="text-sm font-bold hidden sm:inline">القائمة</span>
+                        </button>
+
+                        <!-- المستطيل المنسدل (Dropdown Box) -->
+                        <div id="public-menu-dropdown"
+                            class="hidden absolute left-0 mt-2.5 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 origin-top-left transition-all">
+                            <div class="px-3 py-2 border-b border-slate-100 mb-1">
+                                <span id="dropdown-vendor-name" class="text-xs font-bold text-brand-700 block">كتالوغ البائع</span>
+                            </div>
+                            <nav class="flex flex-col gap-1">
+                                <button onclick="PublicCatalogUI.switchSection('products')" id="public-nav-products"
+                                    class="public-nav-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all bg-brand-600 text-sabri-yellow flex items-center gap-3 text-right shadow-sm">
+                                    <i data-lucide="package" class="w-4 h-4 shrink-0"></i>
+                                    <span>السلع</span>
+                                </button>
+                                <button onclick="PublicCatalogUI.switchSection('categories')" id="public-nav-categories"
+                                    class="public-nav-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-slate-50 flex items-center gap-3 text-right">
+                                    <i data-lucide="folder-tree" class="w-4 h-4 shrink-0"></i>
+                                    <span>الأقسام</span>
+                                </button>
+                                <button onclick="PublicCatalogUI.switchSection('brands')" id="public-nav-brands"
+                                    class="public-nav-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-700 hover:bg-slate-50 flex items-center gap-3 text-right">
+                                    <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+                                    <span>العلامات</span>
+                                </button>
+                                <div class="border-t border-slate-100 my-1"></div>
+                                <button onclick="VendorAuthService.logout()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all text-red-600 hover:bg-red-50 flex items-center gap-3 text-right">
+                                    <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                                    <span>خروج البائع</span>
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- قسم الترحيب والتعريف بالكتالوغ بألوان شعار Selsabil Delivery -->
+        <section class="bg-gradient-to-l from-sabri-blueDark via-sabri-blue to-brand-500 text-white py-10 sm:py-14 relative overflow-hidden border-b-4 border-sabri-yellow">
+            <div class="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-sabri-yellow/15 blur-2xl pointer-events-none"></div>
+            <div class="absolute left-10 -bottom-16 w-48 h-48 rounded-full bg-brand-100/15 blur-xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-2xl">
+                    <span id="vendor-hero-greeting" class="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-sabri-yellow/15 text-sabri-yellow text-xs font-bold mb-3 border border-sabri-yellow/30">
+                        <span class="w-2 h-2 rounded-full bg-sabri-yellow"></span>
+                        حساب البائع المعتمد
+                    </span>
+                    <h2 id="public-hero-title" class="text-2xl sm:text-4xl font-extrabold mb-3 leading-tight text-white">
+                        السلع المخصصة لك
+                    </h2>
+                    <p id="public-hero-desc" class="text-brand-100 text-sm sm:text-base leading-relaxed">
+                        تظهر هنا السلع والعلامات التجارية المحددة لحسابك لعرضها على زبائنك بكل سهولة واحترافية.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- المحتوى الرئيسي للعميل -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            
+            <!-- 1. تبويب عرض السلع -->
+            <div id="public-section-products" class="public-section-content">
+                <!-- شريط عنوان القسم وفلتر التصفية النشط -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200">
+                    <div>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <h3 id="public-products-heading" class="text-xl font-bold text-slate-900">قائمة السلع المعروضة</h3>
+                            <button id="public-clear-filter-btn" onclick="PublicCatalogUI.clearFilter()" class="hidden text-xs font-bold bg-red-50 text-red-600 hover:bg-red-100 px-3 py-1 rounded-full transition-colors items-center gap-1">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                <span>إلغاء التصفية وعرض الكل</span>
+                            </button>
+                        </div>
+                        <p id="public-products-subheading" class="text-sm text-slate-500 mt-1">السلع المخصصة لحسابك</p>
+                    </div>
+                    <div class="text-sm text-slate-600 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto flex items-center gap-2">
+                        <span>العدد المعروض:</span>
+                        <span id="public-products-count" class="font-extrabold text-sabri-blue bg-brand-50 px-2.5 py-0.5 rounded-md">0</span>
+                        <span>سلعة</span>
+                    </div>
+                </div>
+
+                <!-- شريط تبديل طريقة العرض (يظهر عند اختيار علامة تجارية أو قسم) -->
+                <div id="public-layout-switcher-bar" class="hidden mb-6 flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-2">
+                        <i data-lucide="layout-grid" class="w-4 h-4 text-sabri-blue"></i>
+                        <span>طريقة عرض المنتجات:</span>
+                    </span>
+                    <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <button type="button" id="layout-btn-three" onclick="PublicCatalogUI.setViewMode('three')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-sabri-blue text-sabri-yellow shadow-xs">
+                            <i data-lucide="grid-3x3" class="w-3.5 h-3.5"></i>
+                            <span>3 في الصف</span>
+                        </button>
+                        <button type="button" id="layout-btn-list" onclick="PublicCatalogUI.setViewMode('list')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                            <i data-lucide="rows-3" class="w-3.5 h-3.5"></i>
+                            <span>منتج أسفل منتج</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- شريط البحث الفوري للبائع (Recherche - ضمن السلع المخصصة للبائع فقط) -->
+                <div class="mb-8 relative">
+                    <div class="relative max-w-2xl">
+                        <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </div>
+                        <input type="text" id="public-product-search" autocomplete="off"
+                            oninput="PublicCatalogUI.handleSearchInput(this.value)"
+                            onfocus="PublicCatalogUI.handleSearchInput(this.value)"
+                            class="w-full pr-12 pl-12 py-3.5 bg-white border-2 border-slate-200 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 focus:border-sabri-blue focus:ring-2 focus:ring-brand-500/20 outline-none shadow-sm transition-all"
+                            placeholder="Rechercher un produit... / ابحث بجزء من اسم المنتج بالفرنسية...">
+                        <button type="button" id="public-search-clear-btn" onclick="PublicCatalogUI.clearSearch()"
+                            class="hidden absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 hover:text-red-500 transition-colors" title="مسح البحث">
+                            <i data-lucide="x-circle" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- قائمة النتائج الفورية أثناء الكتابة (صورة المنتج + اسمه) -->
+                    <div id="public-search-live-results"
+                        class="hidden absolute z-30 mt-2 w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden max-h-80 overflow-y-auto divide-y divide-slate-100">
+                    </div>
+                </div>
+
+                <!-- حاوية بطاقات السلع (Product Cards Grid) -->
+                <div id="public-products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- يتم حقن البطاقات أو رسالة الحالة الفارغة هنا برمجياً -->
+                </div>
+            </div>
+
+            <!-- 2. تبويب عرض الأقسام للعميل -->
+            <div id="public-section-categories" class="public-section-content hidden">
+                <div class="pb-6 mb-8 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">أقسام المنتجات</h3>
+                        <p class="text-sm text-slate-500 mt-1">اختر قسماً لعرض السلع المدرجة فيه</p>
+                    </div>
+                    <div class="text-sm text-slate-500 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm">
+                        عدد الأقسام: <span id="public-categories-count" class="font-bold text-slate-900">0</span>
+                    </div>
+                </div>
+
+                <div id="public-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- يتم عرض بطاقات الأقسام هنا -->
+                </div>
+            </div>
+
+            <!-- 3. تبويب عرض العلامات للعميل -->
+            <div id="public-section-brands" class="public-section-content hidden">
+                <div class="pb-6 mb-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">العلامات التجارية</h3>
+                        <p class="text-sm text-slate-500 mt-1">اختر علامة تجارية لعرض السلع التابعة لها (مرتبة أبجدياً A → Z)</p>
+                    </div>
+                    <div class="flex items-center gap-3 self-start sm:self-auto">
+                        <div class="text-sm text-slate-500 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">
+                            عدد العلامات: <span id="public-brands-count" class="font-bold text-slate-900">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط تبديل طريقة عرض العلامات التجارية (3 في الصف أو علامة أسفل علامة) -->
+                <div class="mb-6 flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-2">
+                        <i data-lucide="layout-grid" class="w-4 h-4 text-sabri-blue"></i>
+                        <span>طريقة عرض العلامات:</span>
+                    </span>
+                    <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <button type="button" id="brands-layout-btn-three" onclick="PublicCatalogUI.setBrandsViewMode('three')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-sabri-blue text-sabri-yellow shadow-xs">
+                            <i data-lucide="grid-3x3" class="w-3.5 h-3.5"></i>
+                            <span>3 في الصف</span>
+                        </button>
+                        <button type="button" id="brands-layout-btn-list" onclick="PublicCatalogUI.setBrandsViewMode('list')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                            <i data-lucide="rows-3" class="w-3.5 h-3.5"></i>
+                            <span>علامة أسفل علامة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="public-brands-grid" class="grid grid-cols-3 gap-3 sm:gap-6">
+                    <!-- يتم عرض بطاقات العلامات هنا -->
+                </div>
+            </div>
+
+        </main>
+
+        <!-- نافذة عرض المنتج بملء الشاشة للبائع مع المنتجات المرتبطة بنفس العلامة -->
+        <div id="public-product-fullscreen-modal" class="fixed inset-0 z-50 hidden bg-slate-50 overflow-y-auto animate-fadeIn">
+            <!-- شريط علوي ثابت لنافذة ملء الشاشة -->
+            <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                    <button type="button" onclick="PublicCatalogUI.closeProductModal()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition-colors">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <span>رجوع إلى الكتالوغ</span>
+                    </button>
+                    <span id="fullscreen-modal-brand-header" class="text-xs sm:text-sm font-bold text-brand-700 truncate"></span>
+                    <button type="button" onclick="PublicCatalogUI.closeProductModal()" aria-label="إغلاق"
+                        class="p-2 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- محتوى المنتج بملء الشاشة -->
+            <div id="public-product-fullscreen-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+                <!-- يتم حقن تفاصيل المنتج والمنتجات المرتبطة هنا برمجياً -->
+            </div>
+        </div>
+
+        <!-- تذييل الصفحة (Footer) -->
+        <footer class="bg-white border-t border-slate-200 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-slate-500">
+                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center">
+                    <p>© 2026 جميع الحقوق محفوظة - Selsabil Delivery.</p>
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <p class="font-bold text-slate-700">تم تصميمه من طرف تيجان تيجان</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ===================================================================== -->
+    <!-- 2. بوابة تسجيل الدخول للإدارة (Admin Login Gate)                       -->
+    <!-- ===================================================================== -->
+    <div id="view-admin-login" class="view-section-flex min-h-screen bg-sabri-blueDark items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border-t-4 border-sabri-yellow">
+            
+            <!-- رأس بطاقة الدخول -->
+            <div class="bg-slate-50 px-8 py-6 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sabri-blue text-sabri-yellow flex items-center justify-center shadow-sm">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">تسجيل دخول الإدارة</h2>
+                        <p class="text-xs text-slate-500">منطقة محمية - للمصرح لهم فقط</p>
+                    </div>
+                </div>
+                <button onclick="AppRouter.navigate('catalog')" class="text-slate-400 hover:text-sabri-blue p-2 rounded-lg hover:bg-brand-50 transition-colors" title="العودة للكتالوغ">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- نموذج التحقق الأمني -->
+            <form id="admin-login-form" class="p-8 space-y-5">
+                <div>
+                    <label for="admin-email" class="block text-sm font-bold text-slate-700 mb-2">البريد الإلكتروني</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <input type="email" id="admin-email" required autocomplete="email"
+                            class="w-full pr-11 pl-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all text-sm text-left" dir="ltr"
+                            placeholder="admin@catalog.com">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="admin-password" class="block text-sm font-bold text-slate-700 mb-2">كلمة المرور</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="key-round" class="w-5 h-5"></i>
+                        </div>
+                        <input type="password" id="admin-password" required autocomplete="current-password"
+                            class="w-full pr-11 pl-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all text-sm text-left" dir="ltr"
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <!-- صندوق توضيح بيانات الدخول المنشأة للإدارة -->
+                <div class="bg-brand-50 border border-brand-100 rounded-xl p-3.5 text-xs text-brand-800 space-y-1.5">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-600"></i>
+                        بيانات الدخول المخصصة للإدارة:
+                    </p>
+                    <p>البريد الإلكتروني: <code class="bg-white px-2 py-0.5 rounded border border-brand-200 font-mono select-all">admin@catalog.com</code></p>
+                    <p>كلمة المرور: <code class="bg-white px-2 py-0.5 rounded border border-brand-200 font-mono select-all">Admin@2026</code></p>
+                </div>
+
+                <button type="submit" 
+                    class="w-full py-3.5 px-4 bg-sabri-blue hover:bg-sabri-blueDark text-sabri-yellow font-extrabold rounded-xl shadow-lg shadow-sabri-blue/25 transition-all flex items-center justify-center gap-2">
+                    <span>دخول إلى لوحة التحكم</span>
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ===================================================================== -->
+    <!-- 3. لوحة تحكم الإدارة المستقلة (Protected Admin Dashboard)             -->
+    <!-- ===================================================================== -->
+    <div id="view-admin-dashboard" class="view-section-flex min-h-screen bg-slate-100">
+        
+        <!-- القائمة الجانبية (Sidebar) بألوان Sabri -->
+        <aside id="admin-sidebar" class="fixed inset-y-0 right-0 z-40 w-64 bg-sabri-blueDark text-brand-100 transform translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-300 ease-in-out flex flex-col">
+            
+            <!-- رأس القائمة الجانبية -->
+            <div class="h-20 px-6 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-sabri-yellow text-sabri-blueDark flex items-center justify-center shadow-sm">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white block text-base">لوحة إدارة Selsabil</span>
+                        <span class="text-[11px] text-sabri-yellow/80 block">نظام إدارة الكتالوغ</span>
+                    </div>
+                </div>
+                <button onclick="AdminUI.toggleSidebar()" class="lg:hidden text-brand-100 hover:text-white p-1">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- روابط التنقل في لوحة التحكم -->
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                <p class="px-3 text-xs font-semibold text-brand-100/50 uppercase tracking-wider mb-2">القائمة الرئيسية</p>
+                
+                <button onclick="AdminUI.switchTab('home')" id="nav-tab-home"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-colors bg-sabri-yellow text-sabri-blueDark shadow-sm">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>الصفحة الرئيسية</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('products')" id="nav-tab-products"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-brand-100 hover:bg-white/10 hover:text-white transition-colors">
+                    <i data-lucide="package" class="w-5 h-5"></i>
+                    <span>إدارة السلع</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('categories')" id="nav-tab-categories"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-brand-100 hover:bg-white/10 hover:text-white transition-colors">
+                    <i data-lucide="folder-tree" class="w-5 h-5"></i>
+                    <span>الأقسام</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('brands')" id="nav-tab-brands"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-brand-100 hover:bg-white/10 hover:text-white transition-colors">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                    <span>العلامات</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('vendors')" id="nav-tab-vendors"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-brand-100 hover:bg-white/10 hover:text-white transition-colors">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span>البائعين (العملاء)</span>
+                </button>
+
+                <button onclick="AdminUI.switchTab('settings')" id="nav-tab-settings"
+                    class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-brand-100 hover:bg-white/10 hover:text-white transition-colors">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>إعدادات الحساب</span>
+                </button>
+            </nav>
+
+            <!-- تذييل القائمة الجانبية (معاينة الكتالوغ + تسجيل الخروج) -->
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <button onclick="AppRouter.navigate('vendor-login')"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition-colors">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>صفحة دخول البائعين</span>
+                </button>
+                <button onclick="AuthService.logout()"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition-colors">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>تسجيل الخروج الآمن</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- غطاء خلفية للقائمة الجانبية على الجوال -->
+        <div id="sidebar-backdrop" onclick="AdminUI.toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-30 hidden lg:hidden"></div>
+
+        <!-- منطقة المحتوى الرئيسية للوحة التحكم -->
+        <div class="flex-1 flex flex-col min-w-0">
+            
+            <!-- الشريط العلوي للوحة التحكم -->
+            <header class="h-20 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20">
+                <div class="flex items-center gap-4">
+                    <button onclick="AdminUI.toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <h2 id="admin-page-title" class="text-lg sm:text-xl font-bold text-slate-900">الصفحة الرئيسية للوحة التحكم</h2>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        جلسة إدارية نشطة
+                    </span>
+                    <div class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-sm">
+                        م
+                    </div>
+                </div>
+            </header>
+
+            <!-- محتوى الأقسام الداخلية للوحة التحكم -->
+            <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto">
+
+                <!-- 1. قسم: الصفحة الرئيسية للوحة التحكم -->
+                <div id="admin-tab-home" class="admin-tab-content space-y-6">
+                    <!-- بطاقة ترحيبية -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">المرحلة الأولى (Version 1.0)</span>
+                                <h3 class="text-2xl font-bold text-slate-900 mt-3">مرحباً بك في لوحة إدارة الكتالوغ</h3>
+                                <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl leading-relaxed">
+                                    تم تأسيس البنية الأساسية للوحة التحكم وفصلها أمنياً بشكل كامل عن واجهة العميل. هذا الهيكل جاهز الآن لاستقبال التطويرات والوظائف الإدارية في المراحل القادمة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات مؤشرات النظام الأساسية -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                                <i data-lucide="package" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">إجمالي السلع</p>
+                                <p id="admin-stat-products" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                <i data-lucide="folder-tree" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">الأقسام</p>
+                                <p id="admin-stat-categories" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">العلامات</p>
+                                <p id="admin-stat-brands" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500">حالة الحماية</p>
+                                <p class="text-base font-bold text-emerald-700 mt-1">مفعّلة ومحمية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. قسم: إدارة السلع (إدراج سلعة + صورة + عدة أقسام + علامة واحدة فقط) -->
+                <div id="admin-tab-products" class="admin-tab-content hidden space-y-6">
+                    <!-- نموذج إضافة سلعة جديدة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إدراج سلعة جديدة</h3>
+                            <p class="text-sm text-slate-500 mt-1">أدخل اسم السلعة وصورتها، وحدد الأقسام (يمكن اختيار أكثر من قسم) والعلامة (علامة واحدة فقط).</p>
+                        </div>
+
+                        <form id="form-add-product" class="p-6 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- اسم السلعة -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">اسم السلعة <span class="text-red-500">*</span></label>
+                                    <input type="text" id="product-name" required
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none"
+                                        placeholder="مثال: طقم أدوات كهربائية احترافي">
+                                </div>
+
+                                <!-- صورة السلعة (رفع ملف أو رابط) -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">صورة السلعة <span class="text-red-500">*</span></label>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input type="file" id="product-image-file" accept="image/*"
+                                            class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                                    </div>
+                                    <input type="url" id="product-image-url"
+                                        class="mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                                        placeholder="أو ضع رابط الصورة مباشرة (https://...)">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                                <!-- اختيار العلامة (علامة واحدة فقط) -->
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="product-brand-select" class="text-sm font-bold text-slate-800">العلامة التجارية (علامة واحدة فقط)</label>
+                                        <span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold">اختيار فردي</span>
+                                    </div>
+                                    <select id="product-brand-select"
+                                        class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-600 outline-none">
+                                        <option value="">-- بدون علامة --</option>
+                                    </select>
+                                    <p class="text-xs text-slate-500 mt-2">لا يمكن نسب السلعة إلى أكثر من علامة واحدة.</p>
+                                </div>
+
+                                <!-- اختيار الأقسام (يمكن اختيار عدة أقسام) -->
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label class="text-sm font-bold text-slate-800">الأقسام المدرجة فيها السلعة</label>
+                                        <span class="text-[11px] bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded font-semibold">اختيار متعدد</span>
+                                    </div>
+                                    <div id="product-categories-checkboxes" class="max-h-32 overflow-y-auto space-y-2 p-2 bg-white rounded-lg border border-slate-200">
+                                        <p class="text-xs text-slate-400 text-center py-2">لا توجد أقسام منشأة بعد</p>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-2">يمكنك تحديد قسم واحد أو عدة أقسام لنفس السلعة.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end pt-2">
+                                <button type="submit"
+                                    class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm rounded-xl shadow-md shadow-brand-600/20 transition-all flex items-center gap-2">
+                                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                    <span>إدراج السلعة في الكتالوغ</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- قائمة السلع المدرجة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <h3 class="text-base font-bold text-slate-900">السلع المدرجة حالياً</h3>
+                                <span id="admin-products-badge" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">0 سلعة</span>
+                            </div>
+
+                            <!-- شريط البحث الفوري في لوحة الإدارة (Recherche) -->
+                            <div class="relative w-full sm:w-80">
+                                <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <i data-lucide="search" class="w-4 h-4"></i>
+                                </div>
+                                <input type="text" id="admin-product-search" autocomplete="off"
+                                    oninput="AdminUI.handleProductSearch(this.value)"
+                                    onfocus="AdminUI.handleProductSearch(this.value)"
+                                    class="w-full pr-10 pl-9 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none transition-all"
+                                    placeholder="Rechercher un produit... / بحث بالفرنسية">
+                                <button type="button" id="admin-search-clear-btn" onclick="AdminUI.clearProductSearch()"
+                                    class="hidden absolute inset-y-0 left-0 pl-2.5 flex items-center text-slate-400 hover:text-red-500 transition-colors">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+
+                                <!-- قائمة النتائج الفورية للإدارة أثناء الكتابة (صورة + اسم) -->
+                                <div id="admin-search-live-results"
+                                    class="hidden absolute left-0 right-0 z-30 mt-1.5 bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden max-h-72 overflow-y-auto divide-y divide-slate-100">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="admin-products-list" class="divide-y divide-slate-200">
+                            <!-- يتم عرض السلع هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. قسم: إدارة الأقسام (إنشاء أقسام) -->
+                <div id="admin-tab-categories" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إنشاء قسم جديد</h3>
+                            <p class="text-sm text-slate-500 mt-1">أنشئ الأقسام مع إمكانية إدراج صورة لكل قسم لتنظيم السلع وتصنيفها.</p>
+                        </div>
+
+                        <form id="form-add-category" class="p-6 space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">اسم القسم <span class="text-red-500">*</span></label>
+                                    <input type="text" id="category-name" required
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none"
+                                        placeholder="اسم القسم (مثال: الإلكترونيات، الأدوات المنزلية...)">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">صورة القسم <span class="text-slate-400 font-normal">(اختياري)</span></label>
+                                    <input type="file" id="category-image-file" accept="image/*"
+                                        class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                                    <input type="url" id="category-image-url"
+                                        class="mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                                        placeholder="أو ضع رابط صورة القسم (https://...)">
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="submit"
+                                    class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 shrink-0">
+                                    <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                                    <span>إنشاء القسم</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- قائمة العلامات المنشأة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-base font-bold text-slate-900">الأقسام المسجلة</h3>
+                        </div>
+                        <div id="admin-categories-list" class="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            <!-- يتم عرض الأقسام هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. قسم: إدارة العلامات التجارية -->
+                <div id="admin-tab-brands" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إنشاء علامة تجارية جديدة</h3>
+                            <p class="text-sm text-slate-500 mt-1">أدخل اسم العلامة التجارية وصورتها، ثم يمكنك ربط السلع بها (سلعة واحدة لكل علامة).</p>
+                        </div>
+
+                        <form id="form-add-brand" class="p-6 space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">اسم العلامة <span class="text-red-500">*</span></label>
+                                    <input type="text" id="brand-name" required
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none"
+                                        placeholder="مثال: Selsabil، Bosch، Samsung...">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">صورة العلامة <span class="text-red-500">*</span></label>
+                                    <input type="file" id="brand-image-file" accept="image/*"
+                                        class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                                    <input type="url" id="brand-image-url"
+                                        class="mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                                        placeholder="أو ضع رابط صورة العلامة (https://...)">
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="submit"
+                                    class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 shrink-0">
+                                    <i data-lucide="award" class="w-4 h-4"></i>
+                                    <span>إنشاء العلامة</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- قائمة العلامات المنشأة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-base font-bold text-slate-900">العلامات المسجلة</h3>
+                        </div>
+                        <div id="admin-brands-list" class="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                            <!-- يتم عرض العلامات هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. قسم: إدارة البائعين (العملاء) وتوليد رمز sld + 3 رموز عشوائية وتحديد العلامات -->
+                <div id="admin-tab-vendors" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إنشاء حساب بائع جديد</h3>
+                            <p class="text-sm text-slate-500 mt-1">أدخل اسم البائع وحدد العلامات التجارية التي سيُسمح له بعرضها، وسيتم توليد رمز دخول من 6 خانات يبدأ بـ <span class="font-mono font-bold text-brand-700">sld</span> تلقائياً.</p>
+                        </div>
+
+                        <form id="form-add-vendor" class="p-6 space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">اسم البائع <span class="text-red-500">*</span></label>
+                                    <input type="text" id="vendor-name" required
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none"
+                                        placeholder="أدخل اسم البائع أو الموزع">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">العلامات التجارية المسموح له بعرضها</label>
+                                    <div id="vendor-brands-checkboxes" class="max-h-36 overflow-y-auto space-y-2 p-3 bg-slate-50 rounded-xl border border-slate-300">
+                                        <p class="text-xs text-slate-400 text-center py-2">لا توجد علامات مسجلة بعد</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="submit"
+                                    class="px-6 py-2.5 bg-sabri-blue hover:bg-sabri-blueDark text-sabri-yellow font-extrabold text-sm rounded-xl shadow-md transition-colors flex items-center gap-2">
+                                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                    <span>إنشاء وتوليد الرمز</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- بطاقة إظهار الرمز المولّد حديثاً لنسخه بسهولة -->
+                    <div id="newly-created-vendor-card" class="hidden"></div>
+
+                    <!-- قائمة البائعين المسجلين وتعديل علاماتهم -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+                            <h3 class="text-base font-bold text-slate-900">قائمة البائعين ورموز الدخول</h3>
+                            <span id="admin-vendors-badge" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">0 بائع</span>
+                        </div>
+                        <div id="admin-vendors-list" class="divide-y divide-slate-200">
+                            <!-- يتم عرض البائعين ورموزهم وعلاماتهم هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. قسم: إعدادات الحساب -->
+                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-6">
+                    <!-- بطاقة تخصيص الشعار (اللوغو) حسب المواسم والاحتفالات -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="image" class="w-5 h-5 text-brand-600"></i>
+                                    <span>شعار الموقع (اللوغو الموسمي والاحتفالات)</span>
+                                </h3>
+                                <p class="text-sm text-slate-500 mt-1">قم بتغيير الشعار الذي يظهر للبائعين في صفحة الدخول والواجهة الرئيسية حسب المواسم والأعياد والمناسبات.</p>
+                            </div>
+                            <span id="logo-status-badge" class="text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200 px-3 py-1 rounded-full self-start sm:self-auto">
+                                الشعار الافتراضي نشط
+                            </span>
+                        </div>
+
+                        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <!-- معاينة الشعار الحالي -->
+                            <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col items-center justify-center text-center gap-3">
+                                <span class="text-xs font-bold text-slate-500">معاينة الشعار الحالي الظاهر للبائعين</span>
+                                <div id="settings-logo-preview" class="h-24 w-full bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-center overflow-hidden shadow-xs">
+                                    <!-- يتم عرض الشعار الحالي هنا -->
+                                </div>
+                                <button type="button" id="btn-reset-default-logo" onclick="AdminUI.handleResetLogo()"
+                                    class="hidden text-xs font-bold text-red-600 hover:text-red-700 hover:bg-red-50 px-3 py-1.5 rounded-lg transition-colors items-center gap-1.5">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    <span>استعادة شعار Selsabil الافتراضي</span>
+                                </button>
+                            </div>
+
+                            <!-- نموذج رفع أو تحديث الشعار -->
+                            <form id="form-update-logo" class="lg:col-span-7 space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">إضافة شعار جديد (صورة من جهازك أو رابط مباشر)</label>
+                                    <input type="file" id="site-logo-file" accept="image/*"
+                                        class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                                    <input type="url" id="site-logo-url"
+                                        class="mt-2.5 w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                                        placeholder="أو ضع رابط صورة الشعار (https://...)">
+                                </div>
+                                <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+                                    <button type="submit"
+                                        class="px-5 py-2.5 bg-sabri-blue hover:bg-sabri-blueDark text-sabri-yellow font-extrabold text-sm rounded-xl shadow-md transition-all flex items-center gap-2">
+                                        <i data-lucide="upload" class="w-4 h-4"></i>
+                                        <span>تحديث الشعار للبائعين</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة معلومات حساب الإدارة -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-900">إعدادات حساب الإدارة</h3>
+                            <p class="text-sm text-slate-500 mt-1">معلومات الجلسة الحالية وإعدادات الأمان.</p>
+                        </div>
+
+                        <div class="p-6 space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs text-slate-500 block mb-1">البريد الإلكتروني للمسؤول</span>
+                                    <span id="settings-email-display" class="font-bold text-slate-900 font-mono">admin@catalog.com</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-xs text-slate-500 block mb-1">مستوى الصلاحية</span>
+                                    <span class="font-bold text-brand-700">مدير النظام (Full Access)</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                                <p class="text-xs text-slate-500">محمي بنظام تحقق الجلسة الأمنية.</p>
+                                <button onclick="AuthService.logout()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-colors">
+                                    إنهاء الجلسة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- نافذة التعديل المنبثقة (Edit Modal للسلع والأقسام والعلامات) -->
+    <div id="admin-edit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-fadeIn">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <h3 id="edit-modal-title" class="text-base font-extrabold text-slate-900">تعديل البيانات</h3>
+                <button onclick="AdminUI.closeEditModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-200/60 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="admin-edit-form" class="p-6 space-y-5">
+                <input type="hidden" id="edit-entity-type">
+                <input type="hidden" id="edit-entity-id">
+                <div id="edit-modal-fields" class="space-y-4">
+                    <!-- يتم حقن حقول التعديل حسب النوع هنا -->
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+                    <button type="button" onclick="AdminUI.closeEditModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold text-sabri-yellow bg-sabri-blue hover:bg-sabri-blueDark shadow-sm transition-colors flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>حفظ التعديلات</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- حاوية التنبيهات (Toast Notifications) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- البنية البرمجية المنظمة (Modular Architecture - Ready for Scaling)    -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * 1. طبقة البيانات (CatalogRepository)
+         * تدير السلع والأقسام والعلامات مع الحفاظ على العلاقات:
+         * - السلعة الواحدة ترتبط بعدة أقسام (categoryIds: Array)
+         * - السلعة الواحدة ترتبط بعلامة واحدة فقط (brandId: String | null)
+         */
+        const CatalogRepository = {
+            _storageKey: 'catalog_system_v2_data',
+            _state: {
+                products: [],   // { id, name, imageUrl, categoryIds: [], brandId: string|null }
+                categories: [], // { id, name }
+                brands: [],     // { id, name, imageUrl }
+                vendors: [],    // { id, name, code, allowedBrandIds: [] }
+                customLogoUrl: null // الشعار المخصص حسب المواسم والاحتفالات
+            },
+
+            init() {
+                try {
+                    const saved = localStorage.getItem(this._storageKey);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        this._state = {
+                            products: parsed.products || [],
+                            categories: parsed.categories || [],
+                            brands: parsed.brands || [],
+                            vendors: parsed.vendors || [],
+                            customLogoUrl: parsed.customLogoUrl || null
+                        };
+                    }
+                } catch (e) {
+                    console.error('خطأ في قراءة التخزين المحلي:', e);
+                }
+            },
+
+            _save() {
+                try {
+                    localStorage.setItem(this._storageKey, JSON.stringify(this._state));
+                } catch (e) {
+                    UIHelpers.showToast('تنبيه: مساحة التخزين ممتلئة، استخدم روابط صور خارجية أو صوراً أصغر حجماً.', 'error');
+                }
+            },
+
+            // --- عمليات الأقسام ---
+            async getCategories() {
+                return [...this._state.categories];
+            },
+            async addCategory(name, imageUrl = null) {
+                const newCat = {
+                    id: 'cat_' + Date.now(),
+                    name: name.trim(),
+                    imageUrl: imageUrl || null
+                };
+                this._state.categories.push(newCat);
+                this._save();
+                return newCat;
+            },
+            async updateCategory(id, newName, newImageUrl = undefined) {
+                const cat = this._state.categories.find(c => c.id === id);
+                if (cat) {
+                    if (newName && newName.trim()) cat.name = newName.trim();
+                    if (newImageUrl !== undefined) cat.imageUrl = newImageUrl;
+                    this._save();
+                }
+            },
+            async deleteCategory(id) {
+                this._state.categories = this._state.categories.filter(c => c.id !== id);
+                // إزالة القسم المحذوف من السلع المرتبطة به
+                this._state.products.forEach(p => {
+                    p.categoryIds = p.categoryIds.filter(cid => cid !== id);
+                });
+                this._save();
+            },
+
+            // --- عمليات العلامات ---
+            async getBrands() {
+                return [...this._state.brands].sort((a, b) =>
+                    (a.name || '').localeCompare(b.name || '', 'fr', { sensitivity: 'base' })
+                );
+            },
+            async addBrand(name, imageUrl) {
+                const newBrand = {
+                    id: 'brd_' + Date.now(),
+                    name: name.trim(),
+                    imageUrl: imageUrl
+                };
+                this._state.brands.push(newBrand);
+                this._save();
+                return newBrand;
+            },
+            async updateBrand(id, { name, imageUrl }) {
+                const brand = this._state.brands.find(b => b.id === id);
+                if (brand) {
+                    if (name && name.trim()) brand.name = name.trim();
+                    if (imageUrl) brand.imageUrl = imageUrl;
+                    this._save();
+                }
+            },
+            async deleteBrand(id) {
+                this._state.brands = this._state.brands.filter(b => b.id !== id);
+                // فك ارتباط السلع بالعلامة المحذوفة
+                this._state.products.forEach(p => {
+                    if (p.brandId === id) p.brandId = null;
+                });
+                this._save();
+            },
+
+            // --- عمليات السلع ---
+            async getAllProducts() {
+                return [...this._state.products];
+            },
+            async addProduct({ name, imageUrl, categoryIds, brandId }) {
+                const newProduct = {
+                    id: 'prd_' + Date.now(),
+                    name: name.trim(),
+                    imageUrl: imageUrl,
+                    // تعدد الأقسام للسلعة الواحدة
+                    categoryIds: Array.isArray(categoryIds) ? categoryIds : [],
+                    // علامة واحدة فقط للسلعة الواحدة
+                    brandId: brandId || null
+                };
+                this._state.products.unshift(newProduct);
+                this._save();
+                return newProduct;
+            },
+            async updateProduct(id, { name, imageUrl, categoryIds, brandId }) {
+                const prod = this._state.products.find(p => p.id === id);
+                if (prod) {
+                    if (name && name.trim()) prod.name = name.trim();
+                    if (imageUrl) prod.imageUrl = imageUrl;
+                    if (Array.isArray(categoryIds)) prod.categoryIds = categoryIds;
+                    prod.brandId = brandId || null;
+                    this._save();
+                }
+            },
+            async deleteProduct(id) {
+                this._state.products = this._state.products.filter(p => p.id !== id);
+                this._save();
+            },
+
+            // --- عمليات البائعين (العملاء) ---
+            async getVendors() {
+                return [...this._state.vendors];
+            },
+            _generateVendorCode() {
+                const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+                let code = '';
+                do {
+                    let suffix = '';
+                    for (let i = 0; i < 3; i++) {
+                        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+                    }
+                    code = 'sld' + suffix;
+                } while (this._state.vendors.some(v => v.code.toLowerCase() === code));
+                return code;
+            },
+            async addVendor(name, allowedBrandIds = []) {
+                const newVendor = {
+                    id: 'vnd_' + Date.now(),
+                    name: name.trim(),
+                    code: this._generateVendorCode(),
+                    allowedBrandIds: Array.isArray(allowedBrandIds) ? allowedBrandIds : []
+                };
+                this._state.vendors.unshift(newVendor);
+                this._save();
+                return newVendor;
+            },
+            async toggleVendorBrand(vendorId, brandId) {
+                const vendor = this._state.vendors.find(v => v.id === vendorId);
+                if (!vendor) return;
+                if (vendor.allowedBrandIds.includes(brandId)) {
+                    vendor.allowedBrandIds = vendor.allowedBrandIds.filter(id => id !== brandId);
+                } else {
+                    vendor.allowedBrandIds.push(brandId);
+                }
+                this._save();
+            },
+            async deleteVendor(id) {
+                this._state.vendors = this._state.vendors.filter(v => v.id !== id);
+                this._save();
+            },
+            async updateVendor(id, { name, allowedBrandIds }) {
+                const vendor = this._state.vendors.find(v => v.id === id);
+                if (vendor) {
+                    if (name && name.trim()) vendor.name = name.trim();
+                    if (Array.isArray(allowedBrandIds)) vendor.allowedBrandIds = allowedBrandIds;
+                    this._save();
+                }
+            },
+            findVendorByCode(fullCode) {
+                return this._state.vendors.find(v => v.code.toLowerCase() === fullCode.toLowerCase()) || null;
+            },
+
+            // --- عمليات الشعار الموسمي (Logo) ---
+            getCustomLogo() {
+                return this._state.customLogoUrl || null;
+            },
+            async setCustomLogo(logoUrl) {
+                this._state.customLogoUrl = logoUrl || null;
+                this._save();
+            }
+        };
+
+        /**
+         * 2. طبقة المصادقة والحماية للإدارة (AuthService)
+         * محمية بالإيميل وكلمة السر المنشأة خصيصاً للإدارة.
+         */
+        const AuthService = {
+            _credentials: {
+                email: 'admin@catalog.com',
+                password: 'Admin@2026'
+            },
+            _isAuthenticated: false,
+            _sessionToken: null,
+
+            isAuthenticated() {
+                return this._isAuthenticated === true && this._sessionToken !== null;
+            },
+
+            login(email, password) {
+                if (email.toLowerCase() === this._credentials.email.toLowerCase() && password === this._credentials.password) {
+                    this._isAuthenticated = true;
+                    this._sessionToken = 'sess_' + Math.random().toString(36).substring(2, 15);
+                    UIHelpers.showToast('تم تسجيل الدخول بنجاح إلى لوحة الإدارة', 'success');
+                    return true;
+                }
+                UIHelpers.showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+                return false;
+            },
+
+            logout() {
+                this._isAuthenticated = false;
+                this._sessionToken = null;
+                UIHelpers.showToast('تم تسجيل الخروج بأمان', 'info');
+                AppRouter.navigate('vendor-login');
+            }
+        };
+
+        /**
+         * 2.5 طبقة مصادقة البائعين (VendorAuthService)
+         * تتحقق من رمز sld + 3 خانات وتحدد السلع والعلامات الخاصة بالبائع فقط.
+         */
+        const VendorAuthService = {
+            _currentVendorId: null,
+
+            getCurrentVendor() {
+                if (!this._currentVendorId) return null;
+                return CatalogRepository._state.vendors.find(v => v.id === this._currentVendorId) || null;
+            },
+
+            isLoggedIn() {
+                return this.getCurrentVendor() !== null;
+            },
+
+            loginWithSuffix(suffix) {
+                const cleanSuffix = (suffix || '').trim().toLowerCase();
+                if (cleanSuffix.length !== 3) {
+                    UIHelpers.showToast('يرجى إدخال 3 خانات بعد sld', 'error');
+                    return false;
+                }
+                const fullCode = 'sld' + cleanSuffix;
+                const vendor = CatalogRepository.findVendorByCode(fullCode);
+                if (!vendor) {
+                    UIHelpers.showToast('رمز الدخول غير صحيح، يرجى التأكد من الرمز المكون من 3 خانات', 'error');
+                    return false;
+                }
+                this._currentVendorId = vendor.id;
+                UIHelpers.showToast(`مرحباً بك ${vendor.name}`, 'success');
+                return true;
+            },
+
+            logout() {
+                this._currentVendorId = null;
+                PublicCatalogUI.clearFilter();
+                PublicCatalogUI.clearSearch();
+                UIHelpers.showToast('تم تسجيل خروج البائع', 'info');
+                AppRouter.navigate('vendor-login');
+            }
+        };
+
+        /**
+         * 3. نظام التوجيه وحماية المسارات (AppRouter)
+         * يفصل بشكل صارم بين بوابة البائع، كتالوغ البائع، ولوحة الإدارة.
+         */
+        const AppRouter = {
+            currentRoute: 'vendor-login',
+
+            navigate(route) {
+                // الحارس الأمني للوحة التحكم
+                if (route === 'admin-dashboard' && !AuthService.isAuthenticated()) {
+                    UIHelpers.showToast('الوصول مرفوض: يرجى تسجيل الدخول أولاً', 'error');
+                    this._renderView('view-admin-login');
+                    return;
+                }
+
+                // الحارس الأمني لواجهة سلع البائع
+                if (route === 'catalog' && !VendorAuthService.isLoggedIn()) {
+                    this._renderView('view-vendor-login');
+                    return;
+                }
+
+                if (route === 'admin-login' && AuthService.isAuthenticated()) {
+                    this._renderView('view-admin-dashboard');
+                    return;
+                }
+
+                this.currentRoute = route;
+
+                if (route === 'vendor-login') {
+                    this._renderView('view-vendor-login');
+                    UIHelpers.applySiteLogo();
+                } else if (route === 'catalog') {
+                    this._renderView('view-public');
+                    UIHelpers.applySiteLogo();
+                    PublicCatalogUI.render();
+                } else if (route === 'admin-login') {
+                    this._renderView('view-admin-login');
+                } else if (route === 'admin-dashboard') {
+                    this._renderView('view-admin-dashboard');
+                    AdminUI.refreshAll();
+                }
+            },
+
+            _renderView(viewId) {
+                // إخفاء جميع الواجهات
+                document.querySelectorAll('.view-section, .view-section-flex, .view-section-col').forEach(el => {
+                    el.classList.remove('active');
+                });
+                // إظهار الواجهة المطلوبة فقط
+                const target = document.getElementById(viewId);
+                if (target) {
+                    target.classList.add('active');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        /**
+         * 4. وحدة تحكم واجهة العميل (PublicCatalogUI)
+         * مسؤولة عن عرض السلع، الأقسام، والعلامات للعميل والتنقل بينها بدون أي أدوات إدارية.
+         */
+        const PublicCatalogUI = {
+            activeSection: 'products', // 'products' | 'categories' | 'brands'
+            filterCategoryId: null,
+            filterBrandId: null,
+            viewMode: 'three', // 'three' (3 منتجات في الصف) | 'list' (منتج أسفل منتج)
+            brandsViewMode: 'three', // 'three' (3 علامات في الصف) | 'list' (علامة أسفل علامة)
+            searchQuery: '',
+            theme: 'light', // 'light' | 'dark'
+
+            initTheme() {
+                try {
+                    const savedTheme = localStorage.getItem('selsabil_vendor_theme');
+                    this.theme = savedTheme === 'dark' ? 'dark' : 'light';
+                } catch (e) {
+                    this.theme = 'light';
+                }
+                this._applyTheme();
+            },
+
+            toggleTheme() {
+                this.theme = this.theme === 'dark' ? 'light' : 'dark';
+                try {
+                    localStorage.setItem('selsabil_vendor_theme', this.theme);
+                } catch (e) {}
+                this._applyTheme();
+                lucide.createIcons();
+            },
+
+            _applyTheme() {
+                const htmlEl = document.documentElement;
+                const iconEl = document.getElementById('public-theme-icon');
+                const labelEl = document.getElementById('public-theme-label');
+
+                if (this.theme === 'dark') {
+                    htmlEl.classList.add('dark');
+                    if (iconEl) {
+                        iconEl.setAttribute('data-lucide', 'sun');
+                        iconEl.classList.remove('text-sabri-blue');
+                        iconEl.classList.add('text-sabri-yellow');
+                    }
+                    if (labelEl) labelEl.textContent = 'نهاري';
+                } else {
+                    htmlEl.classList.remove('dark');
+                    if (iconEl) {
+                        iconEl.setAttribute('data-lucide', 'moon');
+                        iconEl.classList.remove('text-sabri-yellow');
+                        iconEl.classList.add('text-sabri-blue');
+                    }
+                    if (labelEl) labelEl.textContent = 'ليلي';
+                }
+            },
+
+            setViewMode(mode) {
+                this.viewMode = mode === 'list' ? 'list' : 'three';
+                this.render();
+            },
+
+            setBrandsViewMode(mode) {
+                this.brandsViewMode = mode === 'list' ? 'list' : 'three';
+                this.render();
+            },
+
+            _updateBrandsLayoutButtons() {
+                const btnThree = document.getElementById('brands-layout-btn-three');
+                const btnList = document.getElementById('brands-layout-btn-list');
+                if (!btnThree || !btnList) return;
+
+                if (this.brandsViewMode === 'three') {
+                    btnThree.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-sabri-blue text-sabri-yellow shadow-xs';
+                    btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+                } else {
+                    btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-sabri-blue text-sabri-yellow shadow-xs';
+                    btnThree.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+                }
+            },
+
+            _updateLayoutButtons() {
+                const bar = document.getElementById('public-layout-switcher-bar');
+                const btnThree = document.getElementById('layout-btn-three');
+                const btnList = document.getElementById('layout-btn-list');
+                if (!bar || !btnThree || !btnList) return;
+
+                if (this.filterCategoryId || this.filterBrandId) {
+                    bar.classList.remove('hidden');
+                } else {
+                    bar.classList.add('hidden');
+                }
+
+                if (this.viewMode === 'three') {
+                    btnThree.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-sabri-blue text-sabri-yellow shadow-xs';
+                    btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+                } else {
+                    btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-sabri-blue text-sabri-yellow shadow-xs';
+                    btnThree.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+                }
+            },
+
+            _normalizeFrench(str) {
+                return (str || '')
+                    .toString()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase()
+                    .trim();
+            },
+
+            _isFrenchOnlyQuery(rawValue) {
+                if (!rawValue) return true;
+                // السماح بالأحرف الفرنسية (بما فيها الحروف المشكّلة)، الأرقام، المسافات والرموز الشائعة في أسماء المنتجات، ومنع الحروف العربية
+                return !/[\u0600-\u06FF]/.test(rawValue);
+            },
+
+            handleSearchInput(rawValue) {
+                const inputEl = document.getElementById('public-product-search');
+                const clearBtn = document.getElementById('public-search-clear-btn');
+
+                if (!this._isFrenchOnlyQuery(rawValue)) {
+                    const cleaned = rawValue.replace(/[\u0600-\u06FF]/g, '');
+                    if (inputEl) inputEl.value = cleaned;
+                    rawValue = cleaned;
+                    UIHelpers.showToast('البحث متاح باللغة الفرنسية فقط (Recherche en français uniquement)', 'info');
+                }
+
+                this.searchQuery = rawValue.trim();
+
+                if (clearBtn) {
+                    if (this.searchQuery.length > 0) {
+                        clearBtn.classList.remove('hidden');
+                    } else {
+                        clearBtn.classList.add('hidden');
+                    }
+                }
+
+                this.render();
+            },
+
+            clearSearch() {
+                this.searchQuery = '';
+                const inputEl = document.getElementById('public-product-search');
+                const clearBtn = document.getElementById('public-search-clear-btn');
+                if (inputEl) inputEl.value = '';
+                if (clearBtn) clearBtn.classList.add('hidden');
+                this.hideLiveResults();
+                this.render();
+            },
+
+            hideLiveResults() {
+                const liveBox = document.getElementById('public-search-live-results');
+                if (liveBox) liveBox.classList.add('hidden');
+            },
+
+            toggleMenu(event) {
+                if (event) event.stopPropagation();
+                const dropdown = document.getElementById('public-menu-dropdown');
+                if (dropdown) dropdown.classList.toggle('hidden');
+            },
+
+            closeMenu() {
+                const dropdown = document.getElementById('public-menu-dropdown');
+                if (dropdown) dropdown.classList.add('hidden');
+            },
+
+            switchSection(section) {
+                this.activeSection = section;
+                this.closeMenu();
+
+                document.querySelectorAll('.public-section-content').forEach(el => {
+                    el.classList.add('hidden');
+                });
+                const targetSection = document.getElementById(`public-section-${section}`);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+
+                document.querySelectorAll('.public-nav-btn').forEach(btn => {
+                    btn.classList.remove('bg-brand-600', 'text-sabri-yellow', 'shadow-sm');
+                    btn.classList.add('text-slate-700', 'hover:bg-slate-50');
+                });
+                const activeNav = document.getElementById(`public-nav-${section}`);
+                if (activeNav) {
+                    activeNav.classList.remove('text-slate-700', 'hover:bg-slate-50');
+                    activeNav.classList.add('bg-brand-600', 'text-sabri-yellow', 'shadow-sm');
+                }
+
+                this.render();
+            },
+
+            filterByCategory(categoryId) {
+                this.filterCategoryId = categoryId;
+                this.filterBrandId = null;
+                this.switchSection('products');
+            },
+
+            filterByBrand(brandId) {
+                this.filterBrandId = brandId;
+                this.filterCategoryId = null;
+                this.switchSection('products');
+            },
+
+            clearFilter() {
+                this.filterCategoryId = null;
+                this.filterBrandId = null;
+                this.render();
+            },
+
+            async render() {
+                const vendor = VendorAuthService.getCurrentVendor();
+                if (!vendor) return;
+
+                // تحديث اسم البائع في الواجهة
+                const badgeEl = document.getElementById('active-vendor-badge');
+                const dropdownNameEl = document.getElementById('dropdown-vendor-name');
+                const heroGreetingEl = document.getElementById('vendor-hero-greeting');
+                if (badgeEl) badgeEl.textContent = `البائع: ${vendor.name}`;
+                if (dropdownNameEl) dropdownNameEl.textContent = `كتالوغ: ${vendor.name}`;
+                if (heroGreetingEl) {
+                    heroGreetingEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sabri-yellow"></span> مرحباً ${vendor.name}`;
+                }
+
+                const [allProducts, allCategories, allBrands] = await Promise.all([
+                    CatalogRepository.getAllProducts(),
+                    CatalogRepository.getCategories(),
+                    CatalogRepository.getBrands()
+                ]);
+
+                // حصر العلامات والسلع والأقسام ضمن صلاحيات البائع فقط
+                const allowedBrandIds = vendor.allowedBrandIds || [];
+                const allowedBrands = allBrands.filter(b => allowedBrandIds.includes(b.id));
+                const allowedProducts = allProducts.filter(p => p.brandId && allowedBrandIds.includes(p.brandId));
+
+                const usedCategoryIds = new Set();
+                allowedProducts.forEach(p => {
+                    (p.categoryIds || []).forEach(cid => usedCategoryIds.add(cid));
+                });
+                const allowedCategories = allCategories.filter(c => usedCategoryIds.has(c.id));
+
+                // تحديث القائمة المنسدلة للبحث الفوري ضمن سلع البائع فقط
+                this._renderLiveSearchDropdown(allowedProducts, allowedBrands);
+
+                if (this.activeSection === 'products') {
+                    this._renderProducts(allowedProducts, allowedCategories, allowedBrands);
+                } else if (this.activeSection === 'categories') {
+                    this._renderCategories(allowedCategories, allowedProducts);
+                } else if (this.activeSection === 'brands') {
+                    this._renderBrands(allowedBrands, allowedProducts);
+                }
+
+                lucide.createIcons();
+            },
+
+            _renderLiveSearchDropdown(allowedProducts, allowedBrands) {
+                const liveBox = document.getElementById('public-search-live-results');
+                if (!liveBox) return;
+
+                if (!this.searchQuery) {
+                    liveBox.classList.add('hidden');
+                    liveBox.innerHTML = '';
+                    return;
+                }
+
+                const normQuery = this._normalizeFrench(this.searchQuery);
+                const matches = allowedProducts.filter(p => this._normalizeFrench(p.name).includes(normQuery));
+
+                liveBox.classList.remove('hidden');
+
+                if (matches.length === 0) {
+                    liveBox.innerHTML = `
+                        <div class="p-4 text-center text-xs text-slate-500">
+                            Aucun produit trouvé pour "<span class="font-bold text-slate-800">${this.searchQuery}</span>"
+                        </div>
+                    `;
+                    return;
+                }
+
+                liveBox.innerHTML = matches.map(prod => {
+                    const brand = allowedBrands.find(b => b.id === prod.brandId);
+                    const safeName = prod.name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                    return `
+                        <button type="button" onclick="PublicCatalogUI.openProductModal('${prod.id}'); PublicCatalogUI.hideLiveResults();"
+                            class="w-full p-3 hover:bg-brand-50/70 transition-colors flex items-center gap-3 text-right">
+                            <div class="w-12 h-12 rounded-xl border border-slate-200 bg-white p-1 flex items-center justify-center shrink-0">
+                                <img src="${prod.imageUrl}" alt="${prod.name}"
+                                     onerror="this.src='https://placehold.co/100x100/f1f5f9/64748b?text=Produit'"
+                                     class="max-w-full max-h-full w-auto h-auto object-contain">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-bold text-slate-900 truncate" dir="auto">${prod.name}</p>
+                                ${brand ? `<span class="text-[11px] font-semibold text-brand-700">${brand.name}</span>` : ''}
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            },
+
+            async openProductModal(productId) {
+                const vendor = VendorAuthService.getCurrentVendor();
+                if (!vendor) return;
+
+                const [allProducts, allCategories, allBrands] = await Promise.all([
+                    CatalogRepository.getAllProducts(),
+                    CatalogRepository.getCategories(),
+                    CatalogRepository.getBrands()
+                ]);
+
+                // التأكد من حصر المنتجات ضمن العلامات المخصصة لهذا البائع فقط
+                const allowedBrandIds = vendor.allowedBrandIds || [];
+                const allowedProducts = allProducts.filter(p => p.brandId && allowedBrandIds.includes(p.brandId));
+                const product = allowedProducts.find(p => p.id === productId);
+                if (!product) return;
+
+                const brand = allBrands.find(b => b.id === product.brandId) || null;
+                const prodCategories = allCategories.filter(c => (product.categoryIds || []).includes(c.id));
+
+                // المنتجات الأخرى التابعة لنفس العلامة التجارية والمخصصة للبائع فقط
+                const relatedProducts = allowedProducts.filter(p => p.brandId === product.brandId && p.id !== product.id);
+
+                const headerBrandEl = document.getElementById('fullscreen-modal-brand-header');
+                if (headerBrandEl) {
+                    headerBrandEl.textContent = brand ? `العلامة: ${brand.name}` : 'تفاصيل المنتج';
+                }
+
+                const contentEl = document.getElementById('public-product-fullscreen-content');
+                contentEl.innerHTML = `
+                    <!-- بطاقة المنتج الرئيسية بملء الشاشة -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                        <!-- صورة المنتج الكبيرة والواضحة -->
+                        <div class="lg:col-span-7 bg-white p-6 sm:p-10 flex items-center justify-center border-b lg:border-b-0 lg:border-l border-slate-100 min-h-[300px] sm:min-h-[440px]">
+                            <img src="${product.imageUrl}"
+                                 alt="${product.name}"
+                                 onerror="this.src='https://placehold.co/800x800/f8fafc/64748b?text=صورة+المنتج'"
+                                 class="max-h-[62vh] max-w-full w-auto h-auto object-contain drop-shadow-sm">
+                        </div>
+
+                        <!-- اسم المنتج ومعلوماته المتوفرة -->
+                        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-slate-50/40">
+                            <div class="space-y-5">
+                                ${brand ? `
+                                    <div class="inline-flex items-center gap-3 bg-white px-3.5 py-2 rounded-2xl border border-slate-200 shadow-xs">
+                                        <div class="w-9 h-9 rounded-xl bg-white border border-slate-100 p-1 flex items-center justify-center shrink-0">
+                                            <img src="${brand.imageUrl}" alt="${brand.name}" class="max-w-full max-h-full w-auto h-auto object-contain" onerror="this.style.display='none'">
+                                        </div>
+                                        <div>
+                                            <span class="text-[11px] text-slate-400 block">العلامة التجارية</span>
+                                            <span class="text-sm font-extrabold text-slate-900">${brand.name}</span>
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                <div>
+                                    <span class="text-xs font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">بطاقة المنتج</span>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 leading-snug" dir="auto">
+                                        ${product.name}
+                                    </h2>
+                                </div>
+
+                                <div class="pt-2 border-t border-slate-200/80 space-y-2.5">
+                                    <span class="text-xs font-bold text-slate-500 block">الأقسام والتصنيفات المرتبطة:</span>
+                                    ${prodCategories.length > 0 ? `
+                                        <div class="flex flex-wrap gap-2">
+                                            ${prodCategories.map(cat => `
+                                                <button type="button" onclick="PublicCatalogUI.closeProductModal(); PublicCatalogUI.filterByCategory('${cat.id}')"
+                                                    class="inline-flex items-center gap-1.5 text-xs font-bold bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-200 px-3 py-1.5 rounded-xl transition-colors">
+                                                    <i data-lucide="folder" class="w-3.5 h-3.5 text-brand-600"></i>
+                                                    <span>${cat.name}</span>
+                                                </button>
+                                            `).join('')}
+                                        </div>
+                                    ` : `<p class="text-xs text-slate-400">غير مصنف ضمن قسم محدد</p>`}
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+                                <span>متوفر في كتالوغ البائع</span>
+                                <button type="button" onclick="PublicCatalogUI.closeProductModal()"
+                                    class="px-4 py-2 rounded-xl bg-sabri-blue hover:bg-sabri-blueDark text-sabri-yellow font-bold transition-colors">
+                                    العودة للقائمة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- قسم المنتجات الأخرى التابعة لنفس العلامة التجارية (المخصصة للبائع فقط) -->
+                    <div class="space-y-5 pt-2">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                                    ${brand ? `منتجات أخرى من علامة ${brand.name}` : 'منتجات أخرى مرتبطة'}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">اضغط على أي منتج للانتقال إليه مباشرة</p>
+                            </div>
+                            <span class="text-xs font-bold bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl">
+                                ${relatedProducts.length} منتج
+                            </span>
+                        </div>
+
+                        ${relatedProducts.length === 0 ? `
+                            <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+                                لا توجد منتجات أخرى تابعة لهذه العلامة التجارية حالياً.
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+                                ${relatedProducts.map(rel => `
+                                    <article onclick="PublicCatalogUI.openProductModal('${rel.id}')"
+                                        class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-400 transition-all cursor-pointer group flex flex-col">
+                                        <div class="aspect-square w-full bg-white p-3 flex items-center justify-center border-b border-slate-100">
+                                            <img src="${rel.imageUrl}"
+                                                 alt="${rel.name}"
+                                                 onerror="this.src='https://placehold.co/400x400/f1f5f9/64748b?text=صورة+المنتج'"
+                                                 class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                                        </div>
+                                        <div class="p-4 flex-1 flex flex-col justify-between">
+                                            <h4 class="text-sm font-bold text-slate-900 group-hover:text-brand-700 line-clamp-2 leading-snug transition-colors" dir="auto">
+                                                ${rel.name}
+                                            </h4>
+                                            <span class="text-[11px] font-bold text-brand-600 mt-2 inline-flex items-center gap-1">
+                                                <span>عرض المنتج</span>
+                                                <i data-lucide="arrow-left" class="w-3 h-3"></i>
+                                            </span>
+                                        </div>
+                                    </article>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+                `;
+
+                const modal = document.getElementById('public-product-fullscreen-modal');
+                modal.classList.remove('hidden');
+                modal.scrollTo({ top: 0, behavior: 'smooth' });
+                document.body.classList.add('overflow-hidden');
+                lucide.createIcons();
+            },
+
+            closeProductModal() {
+                const modal = document.getElementById('public-product-fullscreen-modal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                }
+                document.body.classList.remove('overflow-hidden');
+            },
+
+            _renderProducts(products, categories, brands) {
+                const grid = document.getElementById('public-products-grid');
+                const countEl = document.getElementById('public-products-count');
+                const headingEl = document.getElementById('public-products-heading');
+                const subheadingEl = document.getElementById('public-products-subheading');
+                const clearBtn = document.getElementById('public-clear-filter-btn');
+
+                let filteredProducts = [...products];
+
+                // حصر البحث ضمن العلامة أو القسم المختار أولاً إذا كان مفعّلاً
+                if (this.filterCategoryId) {
+                    const cat = categories.find(c => c.id === this.filterCategoryId);
+                    filteredProducts = filteredProducts.filter(p => p.categoryIds.includes(this.filterCategoryId));
+                    headingEl.textContent = cat ? `سلع قسم: ${cat.name}` : 'قائمة السلع';
+                    subheadingEl.textContent = 'المنتجات التابعة لهذا القسم فقط';
+                    clearBtn.classList.remove('hidden');
+                    clearBtn.classList.add('inline-flex');
+                } else if (this.filterBrandId) {
+                    const brand = brands.find(b => b.id === this.filterBrandId);
+                    filteredProducts = filteredProducts.filter(p => p.brandId === this.filterBrandId);
+                    headingEl.textContent = brand ? `سلع علامة: ${brand.name}` : 'قائمة السلع';
+                    subheadingEl.textContent = 'المنتجات التابعة لهذه العلامة فقط';
+                    clearBtn.classList.remove('hidden');
+                    clearBtn.classList.add('inline-flex');
+                } else if (this.searchQuery) {
+                    headingEl.textContent = `نتائج البحث: "${this.searchQuery}"`;
+                    subheadingEl.textContent = 'السلع المطابقة ضمن حسابك';
+                    clearBtn.classList.add('hidden');
+                    clearBtn.classList.remove('inline-flex');
+                } else {
+                    headingEl.textContent = 'قائمة السلع المعروضة';
+                    subheadingEl.textContent = 'جميع السلع المتاحة حالياً في الكتالوغ';
+                    clearBtn.classList.add('hidden');
+                    clearBtn.classList.remove('inline-flex');
+                }
+
+                // تطبيق البحث الفوري بجزء من اسم المنتج بالفرنسية ضمن النطاق المعروض
+                if (this.searchQuery) {
+                    const normQuery = this._normalizeFrench(this.searchQuery);
+                    filteredProducts = filteredProducts.filter(p => this._normalizeFrench(p.name).includes(normQuery));
+                }
+
+                this._updateLayoutButtons();
+                countEl.textContent = filteredProducts.length;
+
+                if (filteredProducts.length === 0) {
+                    grid.className = 'w-full';
+                    grid.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-12 sm:p-16 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-5">
+                                <i data-lucide="package-search" class="w-8 h-8"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">لا توجد سلع لعرضها</h4>
+                            <p class="text-slate-500 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                                ${this.filterCategoryId || this.filterBrandId ? 'لا توجد سلع مدرجة ضمن هذا التصنيف حالياً.' : 'لم يتم نشر أي سلع في الكتالوغ حتى الآن.'}
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const isScopedFilter = Boolean(this.filterCategoryId || this.filterBrandId);
+
+                // 1. وضع العرض: منتج أسفل منتج (عند اختيار علامة أو قسم)
+                if (isScopedFilter && this.viewMode === 'list') {
+                    grid.className = 'flex flex-col gap-4 max-w-3xl mx-auto';
+                    grid.innerHTML = filteredProducts.map(product => {
+                        const brand = brands.find(b => b.id === product.brandId);
+                        const prodCategories = categories.filter(c => product.categoryIds.includes(c.id));
+
+                        return `
+                        <article onclick="PublicCatalogUI.openProductModal('${product.id}')"
+                            class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-300 transition-all duration-300 flex items-center gap-4 sm:gap-6 p-3.5 sm:p-4 group cursor-pointer">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-white p-2 flex items-center justify-center shrink-0 border border-slate-100 overflow-hidden">
+                                <img src="${product.imageUrl}"
+                                     alt="${product.name}"
+                                     onerror="this.src='https://placehold.co/400x400/f1f5f9/64748b?text=صورة+السلعة'"
+                                     class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <h4 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand-700 leading-snug transition-colors" dir="auto">
+                                    ${product.name}
+                                </h4>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${brand ? `
+                                        <span class="inline-flex items-center gap-1 text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-md">
+                                            ${brand.name}
+                                        </span>
+                                    ` : ''}
+                                    ${prodCategories.map(cat => `
+                                        <span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md">
+                                            ${cat.name}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div class="text-slate-400 group-hover:text-brand-600 transition-colors pl-1">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </div>
+                        </article>
+                    `}).join('');
+                    return;
+                }
+
+                // 2. وضع العرض: ثلاث منتجات في كل صف واسم كل منتج تحته (عند اختيار علامة أو قسم)
+                if (isScopedFilter && this.viewMode === 'three') {
+                    grid.className = 'grid grid-cols-3 gap-3 sm:gap-6';
+                    grid.innerHTML = filteredProducts.map(product => `
+                        <article onclick="PublicCatalogUI.openProductModal('${product.id}')"
+                            class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-300 transition-all duration-300 flex flex-col group cursor-pointer">
+                            <div class="h-32 sm:h-48 md:h-56 w-full bg-white p-2 sm:p-4 flex items-center justify-center overflow-hidden border-b border-slate-100 shrink-0">
+                                <img src="${product.imageUrl}"
+                                     alt="${product.name}"
+                                     onerror="this.src='https://placehold.co/600x600/f1f5f9/64748b?text=صورة+السلعة'"
+                                     class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-2.5 sm:p-4 flex-1 flex items-center justify-center text-center">
+                                <h4 class="text-xs sm:text-base font-bold text-slate-900 group-hover:text-brand-700 line-clamp-2 leading-snug transition-colors" dir="auto">
+                                    ${product.name}
+                                </h4>
+                            </div>
+                        </article>
+                    `).join('');
+                    return;
+                }
+
+                // 3. العرض الافتراضي لجميع السلع بحجم صور موحد ومتناسق تلقائياً
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6';
+                grid.innerHTML = filteredProducts.map(product => {
+                    const brand = brands.find(b => b.id === product.brandId);
+                    const prodCategories = categories.filter(c => product.categoryIds.includes(c.id));
+
+                    return `
+                    <article onclick="PublicCatalogUI.openProductModal('${product.id}')"
+                        class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-300 transition-all duration-300 flex flex-col group cursor-pointer">
+                        <div class="h-52 sm:h-56 w-full bg-white p-4 flex items-center justify-center overflow-hidden relative border-b border-slate-100 shrink-0">
+                            <img src="${product.imageUrl}" 
+                                 alt="${product.name}" 
+                                 onerror="this.src='https://placehold.co/600x600/f1f5f9/64748b?text=صورة+السلعة'"
+                                 class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            ${brand ? `
+                                <button onclick="event.stopPropagation(); PublicCatalogUI.filterByBrand('${brand.id}')" title="عرض سلع علامة ${brand.name}"
+                                    class="absolute top-3 right-3 bg-white/95 hover:bg-white backdrop-blur-sm px-2.5 py-1 rounded-lg shadow-sm border border-slate-200/80 flex items-center gap-1.5 transition-colors">
+                                    <img src="${brand.imageUrl}" alt="${brand.name}" class="w-5 h-5 rounded object-contain bg-white" onerror="this.style.display='none'">
+                                    <span class="text-xs font-bold text-slate-800">${brand.name}</span>
+                                </button>
+                            ` : ''}
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <h4 class="text-base font-bold text-slate-900 group-hover:text-brand-700 line-clamp-2 leading-snug transition-colors">
+                                ${product.name}
+                            </h4>
+                            ${prodCategories.length > 0 ? `
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${prodCategories.map(cat => `
+                                        <button onclick="event.stopPropagation(); PublicCatalogUI.filterByCategory('${cat.id}')"
+                                            class="text-[11px] font-medium bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-600 px-2.5 py-0.5 rounded-md transition-colors">
+                                            ${cat.name}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </article>
+                `}).join('');
+            },
+
+            _renderCategories(categories, products) {
+                const grid = document.getElementById('public-categories-grid');
+                const countEl = document.getElementById('public-categories-count');
+                countEl.textContent = categories.length;
+
+                if (categories.length === 0) {
+                    grid.className = 'w-full';
+                    grid.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="folder-open" class="w-7 h-7"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1">لا توجد أقسام متاحة حالياً</h4>
+                            <p class="text-slate-500 text-sm">ستظهر هنا أقسام المنتجات فور إضافتها من قبل الإدارة.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6';
+                grid.innerHTML = categories.map(cat => {
+                    const count = products.filter(p => p.categoryIds.includes(cat.id)).length;
+                    return `
+                        <div onclick="PublicCatalogUI.filterByCategory('${cat.id}')"
+                             class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-300 transition-all cursor-pointer group flex flex-col justify-between">
+                            ${cat.imageUrl ? `
+                                <div class="h-44 w-full bg-white p-4 flex items-center justify-center border-b border-slate-100 shrink-0 overflow-hidden">
+                                    <img src="${cat.imageUrl}" alt="${cat.name}"
+                                         onerror="this.src='https://placehold.co/400x300/f8fafc/64748b?text=صورة+القسم'"
+                                         class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                            ` : `
+                                <div class="h-44 w-full bg-slate-50/60 p-4 flex items-center justify-center border-b border-slate-100 shrink-0">
+                                    <div class="w-16 h-16 rounded-2xl bg-brand-50 text-brand-700 group-hover:bg-brand-600 group-hover:text-white flex items-center justify-center transition-colors">
+                                        <i data-lucide="folder" class="w-8 h-8"></i>
+                                    </div>
+                                </div>
+                            `}
+                            <div class="p-5 text-center">
+                                <h4 class="text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors">${cat.name}</h4>
+                                <p class="text-xs text-slate-500 mt-1">${count} سلعة مدرجة</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            },
+
+            _renderBrands(brands, products) {
+                const grid = document.getElementById('public-brands-grid');
+                const countEl = document.getElementById('public-brands-count');
+
+                // ترتيب العلامات التجارية أبجدياً من A إلى Z
+                const sortedBrands = [...brands].sort((a, b) =>
+                    (a.name || '').localeCompare(b.name || '', 'fr', { sensitivity: 'base' })
+                );
+
+                countEl.textContent = sortedBrands.length;
+                this._updateBrandsLayoutButtons();
+
+                if (sortedBrands.length === 0) {
+                    grid.className = 'w-full';
+                    grid.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="award" class="w-7 h-7"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1">لا توجد علامات تجارية متاحة حالياً</h4>
+                            <p class="text-slate-500 text-sm">ستظهر هنا العلامات التجارية وصورها فور إضافتها من قبل الإدارة.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // 1. وضع العرض: علامة أسفل علامة
+                if (this.brandsViewMode === 'list') {
+                    grid.className = 'flex flex-col gap-4 max-w-3xl mx-auto';
+                    grid.innerHTML = sortedBrands.map(brand => {
+                        const count = products.filter(p => p.brandId === brand.id).length;
+                        return `
+                            <div onclick="PublicCatalogUI.filterByBrand('${brand.id}')"
+                                 class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-300 transition-all cursor-pointer group flex items-center gap-4 sm:gap-6 p-3.5 sm:p-4">
+                                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white p-2 flex items-center justify-center shrink-0 border border-slate-100 overflow-hidden">
+                                    <img src="${brand.imageUrl}" alt="${brand.name}"
+                                         onerror="this.src='https://placehold.co/400x300/f8fafc/64748b?text=شعار+العلامة'"
+                                         class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors" dir="auto">${brand.name}</h4>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">${count} سلعة</p>
+                                </div>
+                                <div class="text-slate-400 group-hover:text-brand-600 transition-colors pl-1">
+                                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    return;
+                }
+
+                // 2. وضع العرض: 3 علامات في كل صف (A → Z)
+                grid.className = 'grid grid-cols-3 gap-3 sm:gap-6';
+                grid.innerHTML = sortedBrands.map(brand => {
+                    const count = products.filter(p => p.brandId === brand.id).length;
+                    return `
+                        <div onclick="PublicCatalogUI.filterByBrand('${brand.id}')"
+                             class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-300 transition-all cursor-pointer group flex flex-col">
+                            <div class="h-32 sm:h-44 w-full bg-white p-2.5 sm:p-4 flex items-center justify-center border-b border-slate-100 shrink-0 overflow-hidden">
+                                <img src="${brand.imageUrl}" alt="${brand.name}"
+                                     onerror="this.src='https://placehold.co/400x300/f8fafc/64748b?text=شعار+العلامة'"
+                                     class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-3 sm:p-5 text-center">
+                                <h4 class="text-xs sm:text-base font-bold text-slate-900 group-hover:text-brand-700 line-clamp-1 transition-colors" dir="auto">${brand.name}</h4>
+                                <p class="text-[11px] sm:text-xs text-slate-500 mt-1">${count} سلعة</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        };
+
+        /**
+         * 5. وحدة تحكم لوحة الإدارة (AdminUI)
+         */
+        const AdminUI = {
+            productSearchQuery: '',
+
+            _normalizeFrench(str) {
+                return (str || '')
+                    .toString()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase()
+                    .trim();
+            },
+
+            handleProductSearch(rawValue) {
+                const inputEl = document.getElementById('admin-product-search');
+                const clearBtn = document.getElementById('admin-search-clear-btn');
+
+                if (/[\u0600-\u06FF]/.test(rawValue)) {
+                    const cleaned = rawValue.replace(/[\u0600-\u06FF]/g, '');
+                    if (inputEl) inputEl.value = cleaned;
+                    rawValue = cleaned;
+                    UIHelpers.showToast('البحث باللغة الفرنسية فقط (Recherche en français uniquement)', 'info');
+                }
+
+                this.productSearchQuery = rawValue.trim();
+
+                if (clearBtn) {
+                    if (this.productSearchQuery.length > 0) {
+                        clearBtn.classList.remove('hidden');
+                    } else {
+                        clearBtn.classList.add('hidden');
+                    }
+                }
+
+                this.refreshAll();
+            },
+
+            clearProductSearch() {
+                this.productSearchQuery = '';
+                const inputEl = document.getElementById('admin-product-search');
+                const clearBtn = document.getElementById('admin-search-clear-btn');
+                const liveBox = document.getElementById('admin-search-live-results');
+                if (inputEl) inputEl.value = '';
+                if (clearBtn) clearBtn.classList.add('hidden');
+                if (liveBox) liveBox.classList.add('hidden');
+                this.refreshAll();
+            },
+
+            hideAdminLiveResults() {
+                const liveBox = document.getElementById('admin-search-live-results');
+                if (liveBox) liveBox.classList.add('hidden');
+            },
+
+            selectAdminLiveResult(productName) {
+                const inputEl = document.getElementById('admin-product-search');
+                if (inputEl) inputEl.value = productName;
+                this.productSearchQuery = productName.trim();
+                this.hideAdminLiveResults();
+                this.refreshAll();
+            },
+
+            switchTab(tabName) {
+                if (!AuthService.isAuthenticated()) {
+                    AppRouter.navigate('admin-login');
+                    return;
+                }
+
+                document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                    btn.classList.remove('bg-sabri-yellow', 'text-sabri-blueDark', 'font-bold', 'shadow-sm');
+                    btn.classList.add('text-brand-100', 'hover:bg-white/10', 'hover:text-white', 'font-medium');
+                });
+
+                const activeBtn = document.getElementById(`nav-tab-${tabName}`);
+                if (activeBtn) {
+                    activeBtn.classList.remove('text-brand-100', 'hover:bg-white/10', 'hover:text-white', 'font-medium');
+                    activeBtn.classList.add('bg-sabri-yellow', 'text-sabri-blueDark', 'font-bold', 'shadow-sm');
+                }
+
+                document.querySelectorAll('.admin-tab-content').forEach(tab => {
+                    tab.classList.add('hidden');
+                });
+                const targetTab = document.getElementById(`admin-tab-${tabName}`);
+                if (targetTab) {
+                    targetTab.classList.remove('hidden');
+                }
+
+                const titles = {
+                    'home': 'الصفحة الرئيسية للوحة التحكم',
+                    'products': 'إدارة السلع',
+                    'categories': 'إدارة الأقسام',
+                    'brands': 'إدارة العلامات التجارية',
+                    'vendors': 'إدارة البائعين (العملاء)',
+                    'settings': 'إعدادات الحساب'
+                };
+                document.getElementById('admin-page-title').textContent = titles[tabName] || 'لوحة التحكم';
+
+                const sidebar = document.getElementById('admin-sidebar');
+                if (!sidebar.classList.contains('translate-x-full') && window.innerWidth < 1024) {
+                    this.toggleSidebar();
+                }
+
+                this.refreshAll();
+            },
+
+            toggleSidebar() {
+                const sidebar = document.getElementById('admin-sidebar');
+                const backdrop = document.getElementById('sidebar-backdrop');
+                sidebar.classList.toggle('translate-x-full');
+                backdrop.classList.toggle('hidden');
+            },
+
+            async refreshAll() {
+                if (!AuthService.isAuthenticated()) return;
+
+                const [products, categories, brands, vendors] = await Promise.all([
+                    CatalogRepository.getAllProducts(),
+                    CatalogRepository.getCategories(),
+                    CatalogRepository.getBrands(),
+                    CatalogRepository.getVendors()
+                ]);
+
+                // تحديث الإحصائيات
+                document.getElementById('admin-stat-products').textContent = products.length;
+                document.getElementById('admin-stat-categories').textContent = categories.length;
+                document.getElementById('admin-stat-brands').textContent = brands.length;
+                document.getElementById('admin-products-badge').textContent = `${products.length} سلعة`;
+                const vendorsBadge = document.getElementById('admin-vendors-badge');
+                if (vendorsBadge) vendorsBadge.textContent = `${vendors.length} بائع`;
+
+                // 1. تحديث قائمة الأقسام (في تبويب الأقسام)
+                const catListEl = document.getElementById('admin-categories-list');
+                if (categories.length === 0) {
+                    catListEl.innerHTML = `<p class="text-sm text-slate-400 col-span-full text-center py-6">لم يتم إنشاء أي أقسام بعد.</p>`;
+                } else {
+                    catListEl.innerHTML = categories.map(cat => `
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-3">
+                                ${cat.imageUrl ? `
+                                    <div class="w-12 h-12 rounded-xl border border-slate-200 bg-white p-1 flex items-center justify-center shrink-0">
+                                        <img src="${cat.imageUrl}" alt="${cat.name}" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=قسم'"
+                                             class="max-w-full max-h-full w-auto h-auto object-contain">
+                                    </div>
+                                ` : `
+                                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="folder" class="w-5 h-5"></i>
+                                    </div>
+                                `}
+                                <span class="font-bold text-sm text-slate-800">${cat.name}</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="AdminUI.openEditCategory('${cat.id}')" class="text-slate-500 hover:text-brand-700 p-1.5 rounded-lg hover:bg-brand-50 transition-colors" title="تعديل القسم">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="AdminUI.handleDeleteCategory('${cat.id}')" class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition-colors" title="حذف القسم">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                // 2. تحديث قائمة العلامات (في تبويب العلامات)
+                const brandListEl = document.getElementById('admin-brands-list');
+                if (brands.length === 0) {
+                    brandListEl.innerHTML = `<p class="text-sm text-slate-400 col-span-full text-center py-6">لم يتم إنشاء أي علامات بعد.</p>`;
+                } else {
+                    brandListEl.innerHTML = brands.map(brand => `
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 rounded-xl border border-slate-200 bg-white p-1 flex items-center justify-center shrink-0">
+                                    <img src="${brand.imageUrl}" alt="${brand.name}" onerror="this.src='https://placehold.co/100x100/e2e8f0/64748b?text=علامة'"
+                                         class="max-w-full max-h-full w-auto h-auto object-contain">
+                                </div>
+                                <span class="font-bold text-sm text-slate-800">${brand.name}</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="AdminUI.openEditBrand('${brand.id}')" class="text-slate-500 hover:text-brand-700 p-1.5 rounded-lg hover:bg-brand-50 transition-colors" title="تعديل العلامة">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="AdminUI.handleDeleteBrand('${brand.id}')" class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition-colors" title="حذف العلامة">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                // 3. تحديث قائمة اختيار العلامة (فردية) ومربعات الأقسام (متعددة) في نموذج إضافة السلعة
+                const brandSelectEl = document.getElementById('product-brand-select');
+                if (brandSelectEl) {
+                    brandSelectEl.innerHTML = `<option value="">-- بدون علامة --</option>` +
+                        brands.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+                }
+
+                const catCheckboxesEl = document.getElementById('product-categories-checkboxes');
+                if (catCheckboxesEl) {
+                    if (categories.length === 0) {
+                        catCheckboxesEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">لا توجد أقسام منشأة بعد</p>`;
+                    } else {
+                        catCheckboxesEl.innerHTML = categories.map(c => `
+                            <label class="flex items-center gap-2 p-1 hover:bg-slate-50 rounded cursor-pointer text-sm text-slate-700">
+                                <input type="checkbox" name="product-categories" value="${c.id}" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                                <span>${c.name}</span>
+                            </label>
+                        `).join('');
+                    }
+                }
+
+                // 4. تحديث قائمة السلع المدرجة (مع دعم البحث الفوري بالفرنسية)
+                const prodListEl = document.getElementById('admin-products-list');
+                const adminLiveBox = document.getElementById('admin-search-live-results');
+
+                let filteredAdminProducts = [...products];
+                if (this.productSearchQuery) {
+                    const normQ = this._normalizeFrench(this.productSearchQuery);
+                    filteredAdminProducts = products.filter(p => this._normalizeFrench(p.name).includes(normQ));
+                }
+
+                // تحديث القائمة المنسدلة الفورية في الإدارة
+                if (adminLiveBox) {
+                    if (!this.productSearchQuery) {
+                        adminLiveBox.classList.add('hidden');
+                        adminLiveBox.innerHTML = '';
+                    } else {
+                        adminLiveBox.classList.remove('hidden');
+                        if (filteredAdminProducts.length === 0) {
+                            adminLiveBox.innerHTML = `<div class="p-3 text-center text-xs text-slate-500">Aucun produit trouvé</div>`;
+                        } else {
+                            adminLiveBox.innerHTML = filteredAdminProducts.map(p => {
+                                const safeName = p.name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                                return `
+                                    <button type="button" onclick="AdminUI.selectAdminLiveResult('${safeName}')"
+                                        class="w-full p-2.5 hover:bg-brand-50 transition-colors flex items-center gap-2.5 text-right">
+                                        <div class="w-10 h-10 rounded-lg border border-slate-200 bg-white p-0.5 flex items-center justify-center shrink-0">
+                                            <img src="${p.imageUrl}" alt="${p.name}"
+                                                 onerror="this.src='https://placehold.co/80x80/e2e8f0/64748b?text=Produit'"
+                                                 class="max-w-full max-h-full w-auto h-auto object-contain">
+                                        </div>
+                                        <span class="text-xs font-bold text-slate-900 truncate flex-1" dir="auto">${p.name}</span>
+                                    </button>
+                                `;
+                            }).join('');
+                        }
+                    }
+                }
+
+                if (filteredAdminProducts.length === 0) {
+                    prodListEl.innerHTML = `<div class="p-10 text-center text-sm text-slate-400">${this.productSearchQuery ? 'لا توجد سلع مطابقة لنتيجة البحث.' : 'لا توجد سلع مدرجة حتى الآن.'}</div>`;
+                } else {
+                    prodListEl.innerHTML = filteredAdminProducts.map(prod => {
+                        const brand = brands.find(b => b.id === prod.brandId);
+                        const prodCats = categories.filter(c => prod.categoryIds.includes(c.id));
+
+                        return `
+                        <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-xl border border-slate-200 shrink-0 bg-white p-1 flex items-center justify-center">
+                                    <img src="${prod.imageUrl}" alt="${prod.name}" onerror="this.src='https://placehold.co/120x120/e2e8f0/64748b?text=سلعة'"
+                                         class="max-w-full max-h-full w-auto h-auto object-contain">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <h4 class="font-bold text-slate-900 text-sm sm:text-base">${prod.name}</h4>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        ${brand ? `
+                                            <span class="inline-flex items-center gap-1 text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-md">
+                                                <i data-lucide="award" class="w-3 h-3"></i>
+                                                ${brand.name}
+                                            </span>
+                                        ` : `<span class="text-xs text-slate-400">بدون علامة</span>`}
+
+                                        ${prodCats.map(c => `
+                                            <span class="text-xs bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-0.5 rounded-md">
+                                                ${c.name}
+                                            </span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 self-end sm:self-center">
+                                <button onclick="AdminUI.openEditProduct('${prod.id}')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 transition-colors flex items-center gap-1.5">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    <span>تعديل</span>
+                                </button>
+                                <button onclick="AdminUI.handleDeleteProduct('${prod.id}')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors flex items-center gap-1.5">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    <span>حذف</span>
+                                </button>
+                            </div>
+                        </div>
+                    `}).join('');
+                }
+
+                // 5. تحديث قائمة العلامات في نموذج إضافة بائع + قائمة البائعين المسجلين
+                const vendorBrandsCheckboxes = document.getElementById('vendor-brands-checkboxes');
+                if (vendorBrandsCheckboxes) {
+                    if (brands.length === 0) {
+                        vendorBrandsCheckboxes.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">أنشئ علامات تجارية أولاً من تبويب (العلامات)</p>`;
+                    } else {
+                        vendorBrandsCheckboxes.innerHTML = brands.map(b => `
+                            <label class="flex items-center gap-2.5 p-1.5 hover:bg-white rounded-lg cursor-pointer text-sm text-slate-700">
+                                <input type="checkbox" name="vendor-brands" value="${b.id}" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                                <span class="font-medium">${b.name}</span>
+                            </label>
+                        `).join('');
+                    }
+                }
+
+                const vendorsListEl = document.getElementById('admin-vendors-list');
+                if (vendorsListEl) {
+                    if (vendors.length === 0) {
+                        vendorsListEl.innerHTML = `<div class="p-10 text-center text-sm text-slate-400">لم يتم إنشاء أي بائع حتى الآن.</div>`;
+                    } else {
+                        vendorsListEl.innerHTML = vendors.map(vendor => {
+                            const assignedBrands = brands.filter(b => (vendor.allowedBrandIds || []).includes(b.id));
+                            return `
+                            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors">
+                                <div class="flex items-start sm:items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-800 font-bold flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                                        <i data-lucide="user" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <h4 class="font-bold text-slate-900 text-base">${vendor.name}</h4>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="text-xs text-slate-500">رمز الدخول:</span>
+                                            <code class="px-2.5 py-0.5 bg-sabri-blueDark text-sabri-yellow font-mono font-bold text-sm rounded-lg tracking-wider select-all" dir="ltr">${vendor.code}</code>
+                                            <button onclick="AdminUI.copyText('${vendor.code}')" class="text-xs text-brand-700 hover:underline font-bold">نسخ</button>
+                                        </div>
+                                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                            <span class="text-xs text-slate-500">العلامات المفعّلة:</span>
+                                            ${assignedBrands.length === 0
+                                                ? `<span class="text-xs text-slate-400">لا توجد علامات محددة</span>`
+                                                : assignedBrands.map(b => `
+                                                    <span class="inline-flex items-center gap-1 text-xs font-bold bg-brand-50 text-brand-800 border border-brand-200 px-2.5 py-0.5 rounded-md">
+                                                        <i data-lucide="check-circle-2" class="w-3 h-3 text-brand-600"></i>
+                                                        ${b.name}
+                                                    </span>
+                                                `).join('')
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                                    <button onclick="AdminUI.openEditVendor('${vendor.id}')"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 transition-colors flex items-center gap-1.5">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                        <span>تعديل</span>
+                                    </button>
+                                    <button onclick="AdminUI.handleDeleteVendor('${vendor.id}')"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors flex items-center gap-1.5">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        <span>حذف البائع</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `}).join('');
+                    }
+                }
+
+                lucide.createIcons();
+            },
+
+            async handleToggleVendorBrand(vendorId, brandId) {
+                if (!AuthService.isAuthenticated()) return;
+                await CatalogRepository.toggleVendorBrand(vendorId, brandId);
+                UIHelpers.showToast('تم تحديث صلاحيات العلامات للبائع', 'success');
+                this.refreshAll();
+            },
+
+            async handleDeleteVendor(id) {
+                if (!AuthService.isAuthenticated()) return;
+                await CatalogRepository.deleteVendor(id);
+                UIHelpers.showToast('تم حذف البائع', 'info');
+                this.refreshAll();
+            },
+
+            copyVendorCode() {
+                const code = document.getElementById('new-vendor-display-code').textContent.trim();
+                this.copyText(code);
+            },
+
+            copyText(text) {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                UIHelpers.showToast(`تم نسخ الرمز: ${text}`, 'success');
+            },
+
+            async handleDeleteCategory(id) {
+                if (!AuthService.isAuthenticated()) return;
+                await CatalogRepository.deleteCategory(id);
+                UIHelpers.showToast('تم حذف القسم', 'info');
+                this.refreshAll();
+            },
+
+            async handleDeleteBrand(id) {
+                if (!AuthService.isAuthenticated()) return;
+                await CatalogRepository.deleteBrand(id);
+                UIHelpers.showToast('تم حذف العلامة', 'info');
+                this.refreshAll();
+            },
+
+            async handleDeleteProduct(id) {
+                if (!AuthService.isAuthenticated()) return;
+                await CatalogRepository.deleteProduct(id);
+                UIHelpers.showToast('تم حذف السلعة من الكتالوغ', 'info');
+                this.refreshAll();
+            },
+
+            // --- نوافذ تعديل السلع والأقسام والعلامات ---
+            openEditCategory(id) {
+                const cat = CatalogRepository._state.categories.find(c => c.id === id);
+                if (!cat) return;
+
+                document.getElementById('edit-entity-type').value = 'category';
+                document.getElementById('edit-entity-id').value = id;
+                document.getElementById('edit-modal-title').textContent = 'تعديل القسم';
+                document.getElementById('edit-modal-fields').innerHTML = `
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">اسم القسم <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-category-name" value="${cat.name.replace(/"/g, '&quot;')}" required
+                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">تغيير صورة القسم (اختياري)</label>
+                        <input type="file" id="edit-category-image-file" accept="image/*"
+                            class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                        <input type="url" id="edit-category-image-url" value="${cat.imageUrl && !cat.imageUrl.startsWith('data:') ? cat.imageUrl.replace(/"/g, '&quot;') : ''}"
+                            class="mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                            placeholder="أو رابط صورة جديد (اتركه فارغاً للإبقاء على الصورة الحالية)">
+                    </div>
+                `;
+                this._showEditModal();
+            },
+
+            openEditProduct(id) {
+                const prod = CatalogRepository._state.products.find(p => p.id === id);
+                if (!prod) return;
+
+                const brands = [...CatalogRepository._state.brands].sort((a, b) =>
+                    (a.name || '').localeCompare(b.name || '', 'fr', { sensitivity: 'base' })
+                );
+                const categories = CatalogRepository._state.categories;
+
+                document.getElementById('edit-entity-type').value = 'product';
+                document.getElementById('edit-entity-id').value = id;
+                document.getElementById('edit-modal-title').textContent = 'تعديل بيانات السلعة';
+                document.getElementById('edit-modal-fields').innerHTML = `
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">اسم السلعة <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-product-name" value="${prod.name.replace(/"/g, '&quot;')}" required
+                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">تغيير صورة السلعة (اختياري)</label>
+                        <input type="file" id="edit-product-image-file" accept="image/*"
+                            class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                        <input type="url" id="edit-product-image-url" value="${prod.imageUrl && !prod.imageUrl.startsWith('data:') ? prod.imageUrl.replace(/"/g, '&quot;') : ''}"
+                            class="mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                            placeholder="أو رابط صورة جديد (اتركه فارغاً للإبقاء على الصورة الحالية)">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">العلامة التجارية (علامة واحدة فقط)</label>
+                        <select id="edit-product-brand"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                            <option value="">-- بدون علامة --</option>
+                            ${brands.map(b => `<option value="${b.id}" ${prod.brandId === b.id ? 'selected' : ''}>${b.name}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">الأقسام المدرجة فيها السلعة</label>
+                        <div class="max-h-36 overflow-y-auto space-y-1.5 p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+                            ${categories.length === 0 ? '<p class="text-xs text-slate-400 text-center">لا توجد أقسام منشأة</p>' : categories.map(c => `
+                                <label class="flex items-center gap-2 p-1.5 hover:bg-white rounded-lg cursor-pointer text-sm text-slate-700">
+                                    <input type="checkbox" name="edit-product-categories" value="${c.id}" ${(prod.categoryIds || []).includes(c.id) ? 'checked' : ''} class="w-4 h-4 rounded text-brand-600">
+                                    <span>${c.name}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                this._showEditModal();
+            },
+
+            openEditBrand(id) {
+                const brand = CatalogRepository._state.brands.find(b => b.id === id);
+                if (!brand) return;
+
+                document.getElementById('edit-entity-type').value = 'brand';
+                document.getElementById('edit-entity-id').value = id;
+                document.getElementById('edit-modal-title').textContent = 'تعديل العلامة التجارية';
+                document.getElementById('edit-modal-fields').innerHTML = `
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">اسم العلامة <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-brand-name" value="${brand.name.replace(/"/g, '&quot;')}" required
+                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">تغيير صورة العلامة (اختياري)</label>
+                        <input type="file" id="edit-brand-image-file" accept="image/*"
+                            class="w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                        <input type="url" id="edit-brand-image-url" value="${brand.imageUrl && !brand.imageUrl.startsWith('data:') ? brand.imageUrl.replace(/"/g, '&quot;') : ''}"
+                            class="mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none text-left" dir="ltr"
+                            placeholder="أو رابط صورة جديد (اتركه فارغاً للإبقاء على الصورة الحالية)">
+                    </div>
+                `;
+                this._showEditModal();
+            },
+
+            openEditVendor(id) {
+                const vendor = CatalogRepository._state.vendors.find(v => v.id === id);
+                if (!vendor) return;
+                const brands = [...CatalogRepository._state.brands].sort((a, b) =>
+                    (a.name || '').localeCompare(b.name || '', 'fr', { sensitivity: 'base' })
+                );
+
+                document.getElementById('edit-entity-type').value = 'vendor';
+                document.getElementById('edit-entity-id').value = id;
+                document.getElementById('edit-modal-title').textContent = 'تعديل معلومات البائع';
+                document.getElementById('edit-modal-fields').innerHTML = `
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">اسم البائع <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-vendor-name" value="${vendor.name.replace(/"/g, '&quot;')}" required
+                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-brand-600 outline-none">
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-600">رمز الدخول الخاص بالبائع:</span>
+                        <code class="px-2.5 py-1 bg-sabri-blueDark text-sabri-yellow font-mono font-bold text-sm rounded-lg tracking-wider" dir="ltr">${vendor.code}</code>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">العلامات التجارية المسموح له بعرضها</label>
+                        <div class="max-h-40 overflow-y-auto space-y-1.5 p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+                            ${brands.length === 0 ? '<p class="text-xs text-slate-400 text-center">لا توجد علامات مسجلة</p>' : brands.map(b => `
+                                <label class="flex items-center gap-2 p-1.5 hover:bg-white rounded-lg cursor-pointer text-sm text-slate-700">
+                                    <input type="checkbox" name="edit-vendor-brands" value="${b.id}" ${(vendor.allowedBrandIds || []).includes(b.id) ? 'checked' : ''} class="w-4 h-4 rounded text-brand-600">
+                                    <span>${b.name}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                this._showEditModal();
+            },
+
+            _showEditModal() {
+                const modal = document.getElementById('admin-edit-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                lucide.createIcons();
+            },
+
+            closeEditModal() {
+                const modal = document.getElementById('admin-edit-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        /**
+         * 6. أدوات مساعدة للواجهة ومعالجة الصور (UIHelpers)
+         */
+        const UIHelpers = {
+            _getDefaultLogoSvg(sizeClass = 'h-16 w-auto') {
+                return `
+                    <svg viewBox="0 0 320 115" class="${sizeClass} mx-auto drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" aria-label="شعار Selsabil Delivery">
+                        <path d="M 258 34 C 258 18, 275 10, 294 12 C 292 28, 276 36, 258 34 Z" fill="#fdd817"/>
+                        <text x="160" y="65" text-anchor="middle" fill="#27ae60" font-family="'Trebuchet MS', Arial, sans-serif" font-weight="900" font-size="56" letter-spacing="-1">Selsabil</text>
+                        <polygon points="22,74 162,74 157,91 17,91" fill="#fdd817"/>
+                        <text x="234" y="91" text-anchor="middle" fill="#fdd817" stroke="#0f4c29" stroke-width="0.6" font-family="'Trebuchet MS', Arial, sans-serif" font-style="italic" font-weight="900" font-size="27">Delivery</text>
+                        <text x="155" y="106" text-anchor="middle" fill="#1e8e4e" font-family="Arial, sans-serif" font-weight="bold" font-size="11.2" letter-spacing="0.4">distribution agroalimentaire en gros</text>
+                    </svg>
+                `;
+            },
+
+            applySiteLogo() {
+                const customLogo = CatalogRepository.getCustomLogo();
+
+                // 1. شعار بوابة دخول البائعين
+                const loginLogoEl = document.getElementById('vendor-login-logo-container');
+                if (loginLogoEl) {
+                    loginLogoEl.innerHTML = customLogo
+                        ? `<img src="${customLogo}" alt="شعار الشركة" class="max-h-20 max-w-[240px] w-auto h-auto object-contain mx-auto">`
+                        : this._getDefaultLogoSvg('h-16 w-auto');
+                }
+
+                // 2. شعار الشريط العلوي لصفحة البائع
+                const headerLogoEl = document.getElementById('public-header-logo-container');
+                if (headerLogoEl) {
+                    headerLogoEl.innerHTML = customLogo
+                        ? `<img src="${customLogo}" alt="شعار الشركة" class="max-h-14 max-w-[180px] w-auto h-auto object-contain">`
+                        : this._getDefaultLogoSvg('h-12 sm:h-14 w-auto');
+                }
+
+                // 3. معاينة الشعار وحالته في إعدادات لوحة التحكم
+                const settingsPreviewEl = document.getElementById('settings-logo-preview');
+                const statusBadgeEl = document.getElementById('logo-status-badge');
+                const resetBtnEl = document.getElementById('btn-reset-default-logo');
+
+                if (settingsPreviewEl) {
+                    settingsPreviewEl.innerHTML = customLogo
+                        ? `<img src="${customLogo}" alt="الشعار المخصص" class="max-h-full max-w-full w-auto h-auto object-contain">`
+                        : this._getDefaultLogoSvg('h-16 w-auto');
+                }
+                if (statusBadgeEl) {
+                    if (customLogo) {
+                        statusBadgeEl.textContent = 'شعار موسمي / مخصص نشط';
+                        statusBadgeEl.className = 'text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full self-start sm:self-auto';
+                    } else {
+                        statusBadgeEl.textContent = 'الشعار الافتراضي نشط';
+                        statusBadgeEl.className = 'text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200 px-3 py-1 rounded-full self-start sm:self-auto';
+                    }
+                }
+                if (resetBtnEl) {
+                    if (customLogo) {
+                        resetBtnEl.classList.remove('hidden');
+                        resetBtnEl.classList.add('inline-flex');
+                    } else {
+                        resetBtnEl.classList.add('hidden');
+                        resetBtnEl.classList.remove('inline-flex');
+                    }
+                }
+            },
+
+            // تحويل الملف المرفوع إلى صورة قابلة للعرض أو استخدام الرابط المباشر
+            resolveImageInput(fileInputEl, urlInputEl) {
+                return new Promise((resolve, reject) => {
+                    const file = fileInputEl.files && fileInputEl.files[0];
+                    const url = urlInputEl.value.trim();
+
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => resolve(e.target.result);
+                        reader.onerror = () => reject('فشل قراءة ملف الصورة');
+                        reader.readAsDataURL(file);
+                    } else if (url) {
+                        resolve(url);
+                    } else {
+                        reject('يرجى اختيار صورة من جهازك أو إدخال رابط الصورة');
+                    }
+                });
+            },
+
+            showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                
+                const styles = {
+                    success: 'bg-slate-900 text-white border-emerald-500',
+                    error: 'bg-red-600 text-white border-red-800',
+                    info: 'bg-slate-800 text-white border-slate-600'
+                };
+
+                toast.className = `px-4 py-3 rounded-xl shadow-lg border-r-4 text-sm font-medium flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+                toast.innerHTML = `<span>${message}</span>`;
+                
+                container.appendChild(toast);
+
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-2', 'opacity-0');
+                });
+
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+        };
+
+        /**
+         * 7. تهيئة التطبيق وربط الأحداث عند التحميل
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            CatalogRepository.init();
+            PublicCatalogUI.initTheme();
+            lucide.createIcons();
+
+            // 1. تسجيل دخول البائع عبر الرمز المكون من 3 خانات بعد sld والانتقال مباشرة لصفحته
+            const vendorLoginForm = document.getElementById('vendor-login-form');
+            vendorLoginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const suffix = document.getElementById('vendor-code-suffix').value.trim().toLowerCase();
+                if (suffix === 'adm') {
+                    vendorLoginForm.reset();
+                    AppRouter.navigate('admin-login');
+                    return;
+                }
+                if (VendorAuthService.loginWithSuffix(suffix)) {
+                    vendorLoginForm.reset();
+                    PublicCatalogUI.activeSection = 'products';
+                    PublicCatalogUI.clearFilter();
+                    AppRouter.navigate('catalog');
+                }
+            });
+
+            // 1.5 تسجيل دخول الإدارة بالإيميل وكلمة السر
+            const loginForm = document.getElementById('admin-login-form');
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById('admin-email').value.trim();
+                const passwordInput = document.getElementById('admin-password').value;
+
+                if (AuthService.login(emailInput, passwordInput)) {
+                    loginForm.reset();
+                    AppRouter.navigate('admin-dashboard');
+                }
+            });
+
+            // 2. نموذج إنشاء قسم جديد
+            document.getElementById('form-add-category').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AuthService.isAuthenticated()) return;
+                const nameInput = document.getElementById('category-name');
+                const fileInput = document.getElementById('category-image-file');
+                const urlInput = document.getElementById('category-image-url');
+                if (!nameInput.value.trim()) return;
+
+                let imageUrl = null;
+                if ((fileInput.files && fileInput.files[0]) || urlInput.value.trim()) {
+                    try {
+                        imageUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                    } catch (errMsg) {
+                        UIHelpers.showToast(errMsg, 'error');
+                        return;
+                    }
+                }
+
+                await CatalogRepository.addCategory(nameInput.value, imageUrl);
+                e.target.reset();
+                UIHelpers.showToast('تم إنشاء القسم بنجاح', 'success');
+                AdminUI.refreshAll();
+            });
+
+            // 3. نموذج إنشاء علامة جديدة (اسم + صورة)
+            document.getElementById('form-add-brand').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AuthService.isAuthenticated()) return;
+                const nameInput = document.getElementById('brand-name');
+                const fileInput = document.getElementById('brand-image-file');
+                const urlInput = document.getElementById('brand-image-url');
+
+                try {
+                    const imageUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                    await CatalogRepository.addBrand(nameInput.value, imageUrl);
+                    e.target.reset();
+                    UIHelpers.showToast('تم إنشاء العلامة التجارية بنجاح', 'success');
+                    AdminUI.refreshAll();
+                } catch (errMsg) {
+                    UIHelpers.showToast(errMsg, 'error');
+                }
+            });
+
+            // 4. نموذج إدراج سلعة جديدة (اسم + صورة + عدة أقسام + علامة واحدة فقط)
+            document.getElementById('form-add-product').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AuthService.isAuthenticated()) return;
+
+                const nameInput = document.getElementById('product-name');
+                const fileInput = document.getElementById('product-image-file');
+                const urlInput = document.getElementById('product-image-url');
+                const brandSelect = document.getElementById('product-brand-select');
+
+                // جمع الأقسام المحددة (متعددة)
+                const selectedCategories = Array.from(
+                    document.querySelectorAll('input[name="product-categories"]:checked')
+                ).map(cb => cb.value);
+
+                // العلامة المحددة (واحدة فقط)
+                const selectedBrandId = brandSelect.value || null;
+
+                try {
+                    const imageUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                    await CatalogRepository.addProduct({
+                        name: nameInput.value,
+                        imageUrl: imageUrl,
+                        categoryIds: selectedCategories,
+                        brandId: selectedBrandId
+                    });
+                    e.target.reset();
+                    UIHelpers.showToast('تم إدراج السلعة بنجاح', 'success');
+                    AdminUI.refreshAll();
+                } catch (errMsg) {
+                    UIHelpers.showToast(errMsg, 'error');
+                }
+            });
+
+            // 5. نموذج إنشاء بائع وتوليد رمز sld + 3 رموز عشوائية
+            document.getElementById('form-add-vendor').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AuthService.isAuthenticated()) return;
+
+                const nameInput = document.getElementById('vendor-name');
+                if (!nameInput.value.trim()) return;
+
+                const selectedBrandIds = Array.from(
+                    document.querySelectorAll('input[name="vendor-brands"]:checked')
+                ).map(cb => cb.value);
+
+                const createdVendor = await CatalogRepository.addVendor(nameInput.value, selectedBrandIds);
+                e.target.reset();
+
+                // إبقاء البطاقة المنفصلة مخفية وعرض الرمز مباشرة بجانب البائع في القائمة
+                const card = document.getElementById('newly-created-vendor-card');
+                if (card) card.classList.add('hidden');
+
+                UIHelpers.showToast(`تم إنشاء البائع (${createdVendor.name}) برمز: ${createdVendor.code}`, 'success');
+                AdminUI.refreshAll();
+            });
+
+            // 6. نموذج حفظ التعديلات (للسلع والأقسام والعلامات)
+            document.getElementById('admin-edit-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AuthService.isAuthenticated()) return;
+
+                const type = document.getElementById('edit-entity-type').value;
+                const id = document.getElementById('edit-entity-id').value;
+
+                if (type === 'category') {
+                    const newName = document.getElementById('edit-category-name').value;
+                    const fileInput = document.getElementById('edit-category-image-file');
+                    const urlInput = document.getElementById('edit-category-image-url');
+                    let newImageUrl = undefined;
+                    if ((fileInput.files && fileInput.files[0]) || urlInput.value.trim()) {
+                        newImageUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                    }
+                    await CatalogRepository.updateCategory(id, newName, newImageUrl);
+                    UIHelpers.showToast('تم تعديل القسم بنجاح', 'success');
+                } else if (type === 'brand') {
+                    const newName = document.getElementById('edit-brand-name').value;
+                    const fileInput = document.getElementById('edit-brand-image-file');
+                    const urlInput = document.getElementById('edit-brand-image-url');
+                    let newImageUrl = null;
+                    if ((fileInput.files && fileInput.files[0]) || urlInput.value.trim()) {
+                        newImageUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                    }
+                    await CatalogRepository.updateBrand(id, { name: newName, imageUrl: newImageUrl });
+                    UIHelpers.showToast('تم تعديل العلامة بنجاح', 'success');
+                } else if (type === 'product') {
+                    const newName = document.getElementById('edit-product-name').value;
+                    const fileInput = document.getElementById('edit-product-image-file');
+                    const urlInput = document.getElementById('edit-product-image-url');
+                    const brandId = document.getElementById('edit-product-brand').value || null;
+                    const categoryIds = Array.from(
+                        document.querySelectorAll('input[name="edit-product-categories"]:checked')
+                    ).map(cb => cb.value);
+
+                    let newImageUrl = null;
+                    if ((fileInput.files && fileInput.files[0]) || urlInput.value.trim()) {
+                        newImageUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                    }
+                    await CatalogRepository.updateProduct(id, {
+                        name: newName,
+                        imageUrl: newImageUrl,
+                        categoryIds,
+                        brandId
+                    });
+                    UIHelpers.showToast('تم تعديل السلعة بنجاح', 'success');
+                } else if (type === 'vendor') {
+                    const newName = document.getElementById('edit-vendor-name').value;
+                    const allowedBrandIds = Array.from(
+                        document.querySelectorAll('input[name="edit-vendor-brands"]:checked')
+                    ).map(cb => cb.value);
+
+                    await CatalogRepository.updateVendor(id, {
+                        name: newName,
+                        allowedBrandIds
+                    });
+                    UIHelpers.showToast('تم تعديل معلومات البائع بنجاح', 'success');
+                }
+
+                AdminUI.closeEditModal();
+                AdminUI.refreshAll();
+            });
+
+            // 7. نموذج تحديث الشعار الموسمي من الإعدادات
+            const updateLogoForm = document.getElementById('form-update-logo');
+            if (updateLogoForm) {
+                updateLogoForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (!AuthService.isAuthenticated()) return;
+
+                    const fileInput = document.getElementById('site-logo-file');
+                    const urlInput = document.getElementById('site-logo-url');
+
+                    try {
+                        const logoUrl = await UIHelpers.resolveImageInput(fileInput, urlInput);
+                        await CatalogRepository.setCustomLogo(logoUrl);
+                        e.target.reset();
+                        UIHelpers.applySiteLogo();
+                        UIHelpers.showToast('تم تحديث الشعار بنجاح وسيظهر لجميع البائعين', 'success');
+                        lucide.createIcons();
+                    } catch (errMsg) {
+                        UIHelpers.showToast(errMsg, 'error');
+                    }
+                });
+            }
+
+            // تحميل الواجهة الافتراضية (بوابة دخول البائعين)
+            UIHelpers.applySiteLogo();
+            AppRouter.navigate('vendor-login');
+
+            // إغلاق قائمة البائع المنسدلة تلقائياً عند الضغط خارجها
+            document.addEventListener('click', (e) => {
+                const wrapper = document.getElementById('public-menu-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    PublicCatalogUI.closeMenu();
+                }
+
+                // إغلاق نتائج البحث الفورية عند الضغط خارج حقل البحث
+                const publicSearchInput = document.getElementById('public-product-search');
+                const publicLiveBox = document.getElementById('public-search-live-results');
+                if (publicSearchInput && publicLiveBox && !publicSearchInput.contains(e.target) && !publicLiveBox.contains(e.target)) {
+                    PublicCatalogUI.hideLiveResults();
+                }
+
+                const adminSearchInput = document.getElementById('admin-product-search');
+                const adminLiveBox = document.getElementById('admin-search-live-results');
+                if (adminSearchInput && adminLiveBox && !adminSearchInput.contains(e.target) && !adminLiveBox.contains(e.target)) {
+                    AdminUI.hideAdminLiveResults();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
